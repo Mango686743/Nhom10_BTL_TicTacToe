@@ -1,0 +1,19 @@
+# ===== Tạo env riêng (lộ trình yêu cầu Python >= 3.11) =====
+conda create -n btl-ai python=3.11 -y
+conda activate btl-ai
+
+# ===== Cài thư viện + cài package tttai ở chế độ editable =====
+cd ~/đường-dẫn/BTL_TTNT_TICTA...
+pip install -r requirements.txt
+pip install -e .
+
+# ===== Kiểm tra =====
+which python          # phải trỏ vào .../envs/btl-ai/bin/python
+pytest; echo "exit code: $?"   # mong đợi: "no tests ran", exit code 5
+
+# Python >= 3.11
+numpy
+pandas
+matplotlib
+pytest
+# pygame   # bỏ dấu # nếu gui.py dùng pygame (A chốt khi làm demo)
