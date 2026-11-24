@@ -10,7 +10,7 @@ Test (khi A xong mnk.py): nước trả về luôn nằm trong legal_moves(); c�
 
 from __future__ import annotations
 from typing import TYPE_CHECKING
-if TYPE_CHECKING:  # chỉ dùng cho type hint, tránh import vòng khi mnk.py chưa xong
+if TYPE_CHECKING:  # tạm thời: mnk.py chưa có MNKState (type hint MNKState)
     from tttai.game.mnk import MNKState
 
 from tttai.agents.base import Agent
@@ -26,12 +26,11 @@ class RandomAgent(Agent):
 
     def select_move(self, state: MNKState) -> int:
         t0 = time.perf_counter()
-        legal_move_ls = state.legal_moves() #Nếu legal_move rỗng thì rng.choice sẽ báo lỗi (Đúng logic để kết thúc ván đấu)
+        legal_move_ls = state.legal_moves() #Nếu legal_move rỗng -> arena gọi sai (ván đã kết thúc); để lỗi hiện ra
         ran_move = self.rng.choice(legal_move_ls)
         self._last_time = time.perf_counter() - t0
 
         return ran_move
 
     def last_stats(self) -> dict:
-    
         return {"nodes":0, "time":self._last_time}
