@@ -1,0 +1,277 @@
+% =====================================================================
+%  BÁO CÁO BÀI TẬP LỚN TRÍ TUỆ NHÂN TẠO -- KHUNG IEEE CONFERENCE
+%  Biên dịch trên Overleaf: Compiler = pdfLaTeX, chạy 2 lần (hoặc Recompile
+%  2 lần) để trích dẫn và tham chiếu chéo hiện đúng số.
+%
+%  Quy ước trong file:
+%    [A]/[B]/[A+B] : người viết chính (theo file Excel phân công)
+%    Kxx           : mã việc trong trang "Kế hoạch"
+%    ~N words      : độ dài mục tiêu (IEEE 2 cột: ~850 từ/trang)
+%    \TODO{...}    : chỗ chưa viết -- hiện chữ đỏ trong PDF, xoá khi xong
+%  Mục tiêu tổng: 6 trang nội dung + tài liệu tham khảo (đề yêu cầu >= 4-5).
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\Eval}{\mathrm{Eval}}
+\newcommand{\UCT}{\mathrm{UCT}}
+\newcommand{\Np}{N_{\mathrm{parent}}}
+
+\begin{document}
+
+\title{Minimax, Alpha-Beta and MCTS-UCT for Tic-Tac-Toe:\\
+An Empirical Study and a Variance- and Prior-Aware UCT}
+
+\author{
+\IEEEauthorblockN{Bui Phan Quynh Anh}
+\IEEEauthorblockA{VNU University of Engineering and Technology\\
+Hanoi, Vietnam\\
+25023144@vnu.edu.vn}
+\and
+\IEEEauthorblockN{Member B}
+\IEEEauthorblockA{VNU University of Engineering and Technology\\
+Hanoi, Vietnam\\
+email-b@vnu.edu.vn}
+}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+% ABSTRACT [B] K52 (06/12) -- <= 200 words, viết SAU CÙNG.
+% 5 câu: (1) bối cảnh; (2) vấn đề; (3) phương pháp; (4) kết quả chính CÓ SỐ;
+% (5) kết luận.
+% ---------------------------------------------------------------------
+\begin{abstract}
+\TODO{Abstract ($\le$ 200 words) -- written last, must contain key numbers.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Minimax, alpha-beta pruning, Monte Carlo tree search, UCT,
+multi-armed bandit, Tic-Tac-Toe
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% [A] K51 (06/12) -- ~0.5 trang (~400 words)
+% Đoạn 1: bối cảnh -- trò chơi là môi trường chuẩn để nghiên cứu tìm kiếm
+%         có đối thủ; Minimax/Alpha-Beta cổ điển và MCTS hiện đại.
+% Đoạn 2: mục tiêu của bài + phạm vi: (3,3,3) và (9,9,5); KHÔNG gồm cờ tướng.
+% Đoạn 3: các câu hỏi nghiên cứu RQ1--RQ7 (dạng danh sách).
+% Đoạn 4: đóng góp (dạng gạch đầu dòng): kiểm chứng vét cạn "không bao giờ
+%         thua"; khảo sát c x iteration; phân tích max-N; biến thể UCT;
+%         đề xuất UCT-VP có ablation.
+% Đoạn 5: cấu trúc bài (Section II ... VIII).
+\TODO{Introduction.}
+
+% =====================================================================
+\section{Background}
+\label{sec:background}
+
+% ---------------------------------------------------------------------
+\subsection{Minimax and Alpha-Beta Pruning}
+\label{sec:bg-ab}
+% [A] K13 -- ĐÃ VIẾT (bản nháp, chờ B review)
+Tic-Tac-Toe and its generalisations are two-player, turn-taking,
+deterministic, zero-sum games of perfect information. Such a game can be
+represented as a game tree whose nodes are states, whose edges are moves,
+and whose leaves are terminal states labelled with their utility $U(s)$ for
+the first player, called MAX; the second player, MIN, tries to minimise
+this utility. The minimax algorithm assumes that both players play
+optimally and assigns each state $s$ the value
+\begin{equation}
+V(s)=
+\begin{cases}
+U(s) & \text{if } s \text{ is terminal},\\
+\max_{a \in A(s)} V(s_a) & \text{if MAX is to move},\\
+\min_{a \in A(s)} V(s_a) & \text{if MIN is to move},
+\end{cases}
+\label{eq:minimax}
+\end{equation}
+where $A(s)$ is the set of legal moves in $s$ and $s_a$ is the state
+reached by playing $a$. Computing $V$ by depth-first search visits
+$O(b^{d})$ nodes, where $b$ is the average branching factor and $d$ the
+depth of the tree~\cite{russell2020}. This is feasible for $3\times3$
+Tic-Tac-Toe but not for larger boards.
+
+On larger boards the search must be cut off at a fixed depth $D$, and
+non-terminal states at the cut-off are scored by a heuristic evaluation
+function $\Eval(s)$ that estimates their value for MAX~\cite{russell2020}.
+A useful evaluation function agrees with $U$ on terminal states, is cheap
+to compute, and correlates with the chance of winning. Because nothing
+beyond depth $D$ is examined, depth-limited search suffers from the
+\emph{horizon effect}: a threat lying just beyond the cut-off remains
+invisible. The evaluation function used in this work is described in
+Section~\ref{sec:m-ab}.
+
+Alpha-beta pruning returns exactly the minimax value while skipping
+branches that cannot influence the decision at the root~\cite{knuth1975}.
+It maintains two bounds along the current search path: $\alpha$, the best
+value that MAX can already guarantee, and $\beta$, the best value that MIN
+can already guarantee. As soon as $\alpha \ge \beta$ at a node, the
+remaining children of that node can be pruned, because the opponent higher
+up in the tree would never allow play to reach it. The savings depend on
+move ordering: with perfect ordering only about $O(b^{d/2})$ leaves are
+examined, compared with $O(b^{d})$ in the worst case~\cite{knuth1975}, and
+roughly $O(b^{3d/4})$ when moves are examined in random
+order~\cite{russell2020}. Good ordering therefore roughly doubles the depth
+that can be searched in the same time. In practice, orderings are obtained
+from cheap move heuristics and from iterative deepening, which repeats the
+search with increasing depth limits and tries the best move of the previous
+iteration first; under a time limit it also yields a move whenever the
+search is interrupted~\cite{russell2020}.
+
+% ---------------------------------------------------------------------
+\subsection{Monte Carlo Tree Search}
+\label{sec:bg-mcts}
+% [B] K14 -- ~0.3 trang (~250 words)
+% Monte Carlo phẳng và 2 nhược điểm -> xây cây; 4 bước Selection, Expansion,
+% Simulation, Backpropagation~\cite{coulom2006,browne2012}; anytime, cây
+% lệch; UCT~\cite{kocsis2006} hội tụ về minimax.
+\TODO{Background: MCTS.}
+
+% ---------------------------------------------------------------------
+\subsection{Multi-Armed Bandits and the UCB1 Formula}
+\label{sec:bg-bandit}
+% [B] K14 -- ~0.4 trang (~350 words) -- đây cũng là phần BONUS B1
+% Bài toán bandit, regret; Hoeffding~\cite{hoeffding1963} -> UCB1 với
+% delta = t^{-4}~\cite{auer2002}; vì sao có căn và ln; cận hối tiếc
+% O(ln n), tối ưu theo Lai--Robbins~\cite{lai1985}; UCT = UCB1 ở mỗi nút;
+% các giả thiết bị vi phạm trong cây (không dừng, hối tiếc đơn ở gốc,
+% bỏ qua phương sai, bỏ qua tri thức) -- dẫn sang Section IV-E.
+\TODO{Background: bandits and UCB1 (bonus B1).}
+
+% =====================================================================
+\section{Problem Formulation}
+\label{sec:problem}
+% [A] K21 (25/11) -- ~0.25 trang (~200 words)
+% Trò chơi (m,n,k) theo 6 thành phần: S0, To-Move, Actions, Result,
+% Is-Terminal, Utility. Luật ">= k quân là thắng". Hai cấu hình (3,3,3)
+% và (9,9,5) + lý do chọn 9x9 (tốc độ, LT 1.2). Giá trị lý thuyết đã biết:
+% (3,3,3) hòa; gomoku 15x15 người đi trước thắng~\cite{allis1994}.
+\TODO{Problem formulation.}
+
+% =====================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Alpha-Beta with a Window-Based Evaluation}
+\label{sec:m-ab}
+% [A] K44 (03/12) -- ~0.3 trang
+% Cửa sổ k ô; điểm 10^{j-1}; cửa sổ chết; điểm thắng WIN - ply;
+% nước ứng viên bán kính 1; thứ tự theo move_delta; đào sâu lặp;
+% cách đếm nút.
+\TODO{Methods: alpha-beta and evaluation.}
+
+\subsection{MCTS-UCT}
+\label{sec:m-mcts}
+% [B] K45 (03/12) -- ~0.3 trang
+% Công thức UCT; thang điểm 1/0.5/0; quy ước góc nhìn khi backprop;
+% chọn nước cuối theo N lớn nhất (robust child).
+\TODO{Methods: MCTS-UCT.}
+
+\subsection{Heuristic Rollout Policy}
+\label{sec:m-rollout}
+% [B] K45 -- ~0.15 trang: thắng ngay -> chặn ngay -> lân cận, epsilon=0.1.
+\TODO{Methods: heuristic rollout.}
+
+\subsection{UCT Variants}
+\label{sec:m-variants}
+% [A] K44 -- ~0.15 trang: bảng V1--V4 + dự đoán lý thuyết.
+\TODO{Methods: UCT variants V1--V4.}
+
+\subsection{Proposed Method: UCT-VP}
+\label{sec:m-uctvp}
+% [B] K45 -- ~0.35 trang: động cơ (2 giả thiết bị vi phạm); công thức
+% rho_i và H_i; trường hợp đặc biệt = UCT; tính hội tụ; chi phí.
+\TODO{Methods: UCT-VP.}
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+% [A] K46 (04/12) -- ~0.5 trang
+% Phần cứng/phần mềm + tốc độ đo được; đối thủ cố định (Alpha-Beta d=2,
+% eval ordering, radius 1); khai cuộc ngẫu nhiên cân bằng; đổi lượt;
+% >= 50 ván/cấu hình; seed; độ đo; khoảng tin cậy Wilson 95%; quy trình
+% tinh chỉnh với bộ seed riêng; nhãn phiên bản mã nguồn.
+\TODO{Experimental setup.}
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+% Mỗi kết quả: 1 bảng/hình + 2-4 câu nhận xét. Bảng/hình sinh tự động
+% bằng analysis/ -> results/tables, results/figures -> chép vào report/.
+% Mẫu chèn bảng tự sinh (bỏ % khi đã có file):
+%   \begin{table}[t]\centering
+%   \caption{...}\label{tab:nodes}
+%   \input{tables/t1_nodes.tex}
+%   \end{table}
+% Mẫu chèn hình (rộng 1 cột):
+%   \begin{figure}[t]\centering
+%   \includegraphics[width=\columnwidth]{figures/fig3_c_iters.pdf}
+%   \caption{...}\label{fig:c-iters}
+%   \end{figure}
+
+\subsection{Search Efficiency (RQ1)}
+\label{sec:r-nodes}
+% [A] K46 -- Bảng I: số nút Minimax vs Alpha-Beta (3x3; 9x9 độ sâu 1-4).
+\TODO{Table I + discussion.}
+
+\subsection{Never Losing on $3\times3$ (RQ2)}
+\label{sec:r-neverlose}
+% [A] K46 -- Bảng II (W/D/L) + Hình 2 (tỷ lệ chọn sai theo iteration).
+\TODO{Table II, Fig. 2.}
+
+\subsection{Effect of $c$ and the Number of Iterations (RQ3)}
+\label{sec:r-c}
+% [B] K47 -- Hình 3 + Bảng III.
+\TODO{Fig. 3, Table III.}
+
+\subsection{Final Move Selection (RQ4)}
+\label{sec:r-final}
+% [B] K47 -- Bảng IV (W, N, W/N ở gốc) + Bảng V (max-N vs max-W/N).
+\TODO{Tables IV, V.}
+
+\subsection{Rollout Policies (RQ5)}
+\label{sec:r-rollout}
+% [B] K47 -- Bảng VI (cùng iteration, cùng thời gian, rollout/s).
+\TODO{Table VI.}
+
+\subsection{UCT Variants (RQ6)}
+\label{sec:r-variants}
+% [A] K46 -- Hình 4 + Bảng VII.
+\TODO{Fig. 4, Table VII.}
+
+\subsection{Ablation of UCT-VP (RQ7)}
+\label{sec:r-uctvp}
+% [B] K47 -- Bảng VIII.
+\TODO{Table VIII.}
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% [A+B] K48 (05/12) -- ~0.75 trang
+% A: trả lời RQ1, RQ2, RQ6 + hạn chế (threats to validity).
+% B: trả lời RQ3, RQ4, RQ5, RQ7 + vì sao max-N + rollout heuristic ->
+%    value network (AlphaGo~\cite{silver2016}, AlphaZero~\cite{silver2018}).
+\TODO{Discussion: answer RQ1--RQ7; limitations.}
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% [A] K51 (06/12) -- ~0.25 trang: tóm tắt phát hiện chính (có số) +
+% hướng phát triển.
+\TODO{Conclusion.}
+
+% =====================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
