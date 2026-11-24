@@ -3,7 +3,11 @@
 Mục đích: chứng minh MCTS cài đúng TRƯỚC khi dùng nó để chạy thí nghiệm lấy số liệu.
 Mỗi test = một tính chất mà MCTS đúng bắt buộc phải có; sai một test là có lỗi trong code.
 
-Chạy:  pytest tests/test_mcts.py -v
+Chạy: 
+
+pytest tests/test_mcts.py -v        # -v: in tên từng test kèm PASSED/FAILED
+pytest -k block -v                  # chỉ chạy những test có chữ "block" trong tên
+
 """
 import math
 import warnings
