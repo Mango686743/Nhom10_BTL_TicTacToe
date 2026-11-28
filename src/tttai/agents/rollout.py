@@ -4,13 +4,9 @@ Vai trò: từ thế cờ ở nút vừa mở rộng, chơi tiếp đến hết 
 Kết quả này được bước 4 (backprop) cộng vào N, W dọc đường lên gốc.
 Thay được (Strategy pattern): RandomRollout bây giờ; rollout heuristic (K24) thêm sau.
 """
-from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:                      # tạm thời: A chưa push MNKState -> chỉ import cho type hint
-    from tttai.game.mnk import MNKState
+from tttai.game.mnk import MNKState
 
 
 class RolloutPolicy(ABC):
