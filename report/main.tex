@@ -1,0 +1,135 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite}
+
+\begin{document}
+\title{Minimax, Alpha-Beta and MCTS-UCT for Tic-Tac-Toe:\\
+       An Empirical Study and a Variance- and Prior-Aware UCT}
+\author{\IEEEauthorblockN{Member A, Member B}   % TODO: tên thật hai thành viên
+\IEEEauthorblockA{VNU University of Engineering and Technology\\
+Hanoi, Vietnam \\ email@vnu.edu.vn}}             % TODO: email
+\maketitle
+
+\begin{abstract}
+% S1 context; S2 problem; S3 methods; S4 key results WITH numbers;
+% S5 conclusion. <= 200 words.
+\end{abstract}
+\begin{IEEEkeywords}
+Minimax, alpha-beta pruning, Monte Carlo tree search, UCT,
+multi-armed bandit, Tic-Tac-Toe
+\end{IEEEkeywords}
+
+\section{Introduction}
+% context; goals; research questions RQ1--RQ7; contributions (bullets);
+% scope: (3,3,3) and (9,9,5); Chinese chess not included.
+
+\section{Background}
+\subsection{Minimax and Alpha-Beta Pruning}
+% K13 (A viết): ~0.4 trang.
+
+% ===== K14 (B viết): MCTS + Bandits/UCB1 (bonus B1) =====
+\subsection{Monte Carlo Tree Search}
+%   \subsection{Multi-Armed Bandits and the UCB1 Formula}  (+ 2 dòng % ghi chú bên dưới)
+% Ký hiệu thống nhất với Methods: W_i, N_i, N_parent, c, Q_i = W_i/N_i  [LT 8.3]
+% ===================================================================
+
+\subsection{Monte Carlo Tree Search}
+Monte Carlo Tree Search (MCTS)~\cite{coulom2006efficient,browne2012survey}
+grows an asymmetric search tree from the current state and estimates the
+value of a move by the outcomes of simulated games instead of a hand-crafted
+evaluation function. Each iteration has four steps: \emph{selection} descends
+from the root by repeatedly picking the child with the highest selection
+score; \emph{expansion} adds one untried child; \emph{simulation} (rollout)
+plays the game from that child to the end with a default policy; and
+\emph{backpropagation} updates every node on the path. Each node~$i$ stores
+its visit count $N_i$ and total reward $W_i$, where a win, draw and loss are
+scored $1$, $0.5$ and $0$ from the perspective of the player who made the move
+leading to~$i$, so that every player maximizes $Q_i = W_i/N_i$ at its own
+turn. When the budget is spent, the root child with the largest $N_i$
+(the \emph{robust child}) is played.
+
+\subsection{Multi-Armed Bandits and the UCB1 Formula}
+Choosing a child during selection is a $K$-armed bandit problem: arm~$i$
+returns rewards in $[0,1]$ with unknown mean $\mu_i$, and
+$\mu^\ast = \max_i \mu_i$. A policy is measured by its expected
+(cumulative) regret after $n$ plays,
+\begin{equation}
+  R_n = n\mu^\ast - \sum_{i} \mu_i\,\mathbb{E}[T_i(n)]
+      = \sum_{i} \Delta_i\,\mathbb{E}[T_i(n)],
+  \label{eq:regret}
+\end{equation}
+where $T_i(n)$ is the number of plays of arm~$i$ and
+$\Delta_i = \mu^\ast - \mu_i$.
+
+\textbf{From Hoeffding to UCB1.} For $s$ i.i.d.\ rewards in $[0,1]$ with
+empirical mean $\bar{X}_s$, Hoeffding's inequality~\cite{hoeffding1963probability}
+gives $\Pr(\mu \ge \bar{X}_s + a) \le e^{-2sa^2}$. Requiring this failure
+probability to be $t^{-4}$ at the $t$-th play yields
+$a = \sqrt{2\ln t / s}$, an upper confidence bound on~$\mu$. UCB1~\cite{auer2002finite}
+plays the arm with the largest bound,
+\begin{equation}
+  i^\ast = \arg\max_i \Big( Q_i + c\sqrt{\tfrac{\ln N_{\text{parent}}}{N_i}} \Big),
+  \qquad c = \sqrt{2},
+  \label{eq:ucb1}
+\end{equation}
+where $N_{\text{parent}}$ is the total number of plays.
+The square root comes from the width of the confidence interval, which
+shrinks as $1/\sqrt{N_i}$. The logarithm makes the confidence level grow
+with time: the bonus of a neglected arm keeps increasing, so every arm is
+tried infinitely often, but only slowly, so suboptimal arms are played
+$O(\ln n)$ times. Auer et al.\ proved
+$\mathbb{E}[T_i(n)] \le 8\ln n/\Delta_i^2 + 1 + \pi^2/3$ for every
+suboptimal arm, hence $R_n = O\big(\sum_{i:\Delta_i>0} \ln n/\Delta_i\big)$,
+which matches the $\Omega(\ln n)$ lower bound of Lai and
+Robbins~\cite{lai1985asymptotically} up to a constant factor.
+
+\textbf{From UCB1 to UCT.} UCT~\cite{kocsis2006bandit} applies
+\eqref{eq:ucb1} at every tree node, treating children as arms, and proves
+that the probability of selecting a suboptimal root action converges to zero
+as the number of iterations grows. However, several assumptions behind the
+UCB1 guarantee do not hold in a game tree:
+(i)~rewards are not i.i.d.: a child's value drifts as its subtree is refined;
+(ii)~at the root only the final choice matters, i.e.\ \emph{simple} rather
+than cumulative regret~\cite{bubeck2009pure};
+(iii)~the exploration term ignores the reward variance, which UCB1-Tuned
+exploits~\cite{auer2002finite};
+(iv)~no prior knowledge is used, so every new child starts from zero; and
+(v)~large branching factors (81 moves on an empty $9\times 9$ board) force
+each child to be sampled before any exploitation.
+Points (iii)--(v) motivate the variants and the method proposed in
+Section~IV.
+
+% ===== hết K14 =====
+
+\section{Problem Formulation}
+% (m,n,k)-game as S0, To-Move, Actions, Result, Is-Terminal, Utility
+
+\section{Methods}
+\subsection{Alpha-Beta with a Window-Based Evaluation}
+\subsection{MCTS-UCT}           % perspective convention; robust child
+\subsection{Heuristic Rollout Policy}
+\subsection{UCT Variants}        % V1--V4
+\subsection{Proposed Method: UCT-VP}
+% motivation; formula; special cases; consistency; cost
+
+\section{Experimental Setup}
+% hardware/software, speed; opponents; balanced random openings;
+% games, alternation, seeds; metrics; Wilson CIs; tuning protocol
+
+\section{Results}
+\subsection{Search Efficiency (RQ1)}                % Table I
+\subsection{Never Losing on 3x3 (RQ2)}               % Table II, Fig. 2
+\subsection{Effect of c and Iterations (RQ3)}       % Fig. 3, Table III
+\subsection{Final Move Selection (RQ4)}              % Tables IV, V
+\subsection{Rollout Policies (RQ5)}                 % Table VI
+\subsection{UCT Variants (RQ6)}                     % Fig. 4, Table VII
+\subsection{Ablation of UCT-VP (RQ7)}               % Table VIII
+
+\section{Discussion}
+% answer each RQ; why max-N; heuristic rollout -> value network;
+% limitations and threats to validity
+
+\section{Conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
