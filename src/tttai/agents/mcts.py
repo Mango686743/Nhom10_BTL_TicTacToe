@@ -11,17 +11,12 @@ Mỗi lần arena gọi select_move(state):
 Các chiến lược được TRUYỀN VÀO qua __init__ (Strategy pattern [LT 3.1]),
 nên file này KHÔNG import selection.py / rollout.py / final_move.py (tránh import vòng).
 """
-from __future__ import annotations
-
 import math
 import random
 import time
-from typing import TYPE_CHECKING
 
 from tttai.agents.base import Agent
-
-if TYPE_CHECKING:                      # tạm thời: A chưa push MNKState -> chỉ import cho type hint
-    from tttai.game.mnk import MNKState
+from tttai.game.mnk import MNKState
 
 
 class Node:
