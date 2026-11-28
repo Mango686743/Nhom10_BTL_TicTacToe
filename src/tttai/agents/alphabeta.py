@@ -2,6 +2,9 @@
 import random
 import time
 
+from tttai.agents.base import Agent
+from tttai.game.mnk import X, DIRECTIONS
+from tttai.agents.evaluation import candidate_moves, move_delta
 from tttai.game.mnk import X, DIRECTIONS
 from tttai.agents.evaluation import candidate_moves, move_delta
 
@@ -23,7 +26,7 @@ def line_counts(m, n, k):
                         counts[(r + i * dr) * n + (c + i * dc)] += 1
     return counts
 
-class AlphaBetaAgent:
+class AlphaBetaAgent(Agent):
     def __init__(self, depth = None, evaluate=None, ordering="natural", seed=0, radius=None, time_limit=None):
         self.depth = depth
         self.evaluate = evaluate
@@ -145,6 +148,11 @@ class AlphaBetaAgent:
                        "value": score,
                        "depth": reached}
         return move
-    
+
+    def reset(self, seed):
+        """Đặt lại bộ sinh ngẫu nhiên trước mỗi ván (arena.play_match gọi hàm này)."""
+        self.rng = random.Random(seed)
+        self.nodes = 0
+
     def last_stats(self):
         return self._stats

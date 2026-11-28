@@ -63,11 +63,16 @@ class MinimaxAgent(Agent):
             elif value == best_value:
                 best_moves.append(mv)
         move = self.rng.choice(best_moves)
-        self._stats = {"node": self.nodes, 
+        self._stats = {"nodes": self.nodes, 
                        "time": time.perf_counter() - start,
                        "value": best_value}
         return move  
     
-        
+    def reset(self, seed):
+        """Đặt lại bộ sinh ngẫu nhiên trước mỗi ván (arena.play_match gọi hàm này)."""
+        self.rng = random.Random(seed)
+        self.nodes = 0
+
+
     def last_stats(self):
         return self._stats
