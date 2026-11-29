@@ -1,0 +1,11 @@
+--- Đối thủ Alpha-Beta ---
+MCTS 1000 it vs AB-d2            thắng  0 hòa  0 thua  6 | điểm 0.00 |  9.8 nước/ván |    2 s
+MCTS 5000 it vs AB-d2            thắng  0 hòa  0 thua  6 | điểm 0.00 | 13.5 nước/ván |   15 s
+MCTS 5000 it vs AB-d1            thắng  0 hòa  0 thua  6 | điểm 0.00 | 11.2 nước/ván |   12 s
+--- Đối thủ RandomNear ---
+MCTS 100 it vs RandomNear        thắng  9 hòa  0 thua  1 | điểm 0.90 | 39.2 nước/ván |    1 s
+MCTS 1000 it vs RandomNear       thắng 10 hòa  0 thua  0 | điểm 1.00 | 21.1 nước/ván |    8 s
+--- Đối thủ MCTS chuẩn (c=1.4, 1000 it) ---
+MCTS 200 it vs chuẩn             thắng  1 hòa  0 thua  9 | điểm 0.10 | 20.0 nước/ván |    9 s
+MCTS 5000 it vs chuẩn            thắng 10 hòa  0 thua  0 | điểm 1.00 | 13.7 nước/ván |   33 s
+MCTS c=0.5, 1000 it vs chuẩn     thắng  5 hòa  0 thua  5 | điểm 0.50 | 15.8 nước/ván |   12 s
