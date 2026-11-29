@@ -19,3 +19,9 @@
 - Kiểm tra tái lập: thí nghiệm theo iteration phải trùng từng ván
   (trừ cột thời gian); thí nghiệm theo thời gian so sánh khoảng tin cậy.
 - Báo cáo dùng số liệu máy A; máy B dùng để kiểm chứng.
+
+## D3 – Tinh chỉnh c cho V1-V4 (E6, K31, A)
+- Lưới c: {0.05, 0.1, 0.25, 0.5, 1, 2, 4}; 100 và 300 iteration; 4520 trạng thái 3x3.
+- Độ đo: tỷ lệ nước sai (lose + miss), trung bình 6 lần chạy (2 mức iteration x 3 seed).
+- Seed tinh chỉnh: 1000, 1001, 1002 -- KHÔNG dùng lại khi đánh giá (K34).
+- Kết quả (results/raw_A/e6_best_c.csv): V1 c*=0.5, V2 c*=0.5, V3 c*=1, V4 c*=0.25.
