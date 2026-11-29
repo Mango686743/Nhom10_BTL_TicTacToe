@@ -279,11 +279,28 @@ Section~\ref{sec:m-uctvp}.
 \label{sec:r-nodes}
 % [A] K46 -- Bảng I: số nút Minimax vs Alpha-Beta (3x3; 9x9 độ sâu 1-4).
 \TODO{Table I + discussion.}
+\begin{table}[t]\centering
+\caption{Nodes visited. $3\times3$: empty board, full depth. $9\times9$: mean over
+30 random midgame positions, depth $d$, candidate moves within radius~1.
+AB: alpha-beta, natural order; AB-ord: heuristic order ($3\times3$) or
+evaluation order ($9\times9$). Ratio = AB-ord / Minimax. All algorithms
+return the same value on every position.}
+\label{tab:nodes}
+\input{tables/t1_nodes.tex}
+\end{table}
 
 \subsection{Never Losing on $3\times3$ (RQ2)}
 \label{sec:r-neverlose}
 % [A] K46 -- Bảng II (W/D/L) + Hình 2 (tỷ lệ chọn sai theo iteration).
 \TODO{Table II, Fig. 2.}
+\begin{table}[t]\centering
+\caption{MCTS-UCT ($c=\sqrt2$) on $3\times3$. Columns 2--3: wins/draws/losses
+of MCTS in 100 games per opponent, alternating the first player. Losing
+states: number of the 4,520 non-terminal positions where MCTS picks a
+losing move from a non-losing position; mean [min--max] over 5 seeds.}
+\label{tab:neverlose}
+\input{tables/t2_never_lose.tex}
+\end{table}
 
 \subsection{Effect of $c$ and the Number of Iterations (RQ3)}
 \label{sec:r-c}

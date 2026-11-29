@@ -140,6 +140,11 @@ class MCTSAgent(Agent):
         best_children = [ch for ch, s in zip(node.children, scores) if s == max_point]
         return self.rng.choice(best_children)
 
+    def reset(self, seed: int) -> None:
+        """Đặt lại RNG trước mỗi ván (arena.play_match gọi hàm này)."""
+        self.rng = random.Random(seed)
+
+        
     def last_stats(self) -> dict:
         """Số liệu của lần select_move gần nhất: nodes (= số vòng), time, bảng gốc (move, N, W)."""
         return self._stats
