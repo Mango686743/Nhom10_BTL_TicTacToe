@@ -36,3 +36,57 @@ class UCT(SelectionPolicy):
         q = child.W / child.N
         explore = self.c * math.sqrt(math.log(parent.N) / child.N)   # math.log 1 tham số = ln
         return q + explore
+
+
+class UCTLog(SelectionPolicy):
+    """V2 – bỏ căn: Q + c * ln N_parent / N_i.
+
+    Số hạng khám phá giảm theo 1/N_i (nhanh hơn 1/sqrt(N_i) của V1),
+    nên nhánh nào thắng vài lần đầu sẽ được khai thác sớm -> dễ tự tin quá sớm.
+    """
+
+    def __init__(self, c: float = 1.0):
+        self.c = c
+
+    def score(self, parent: Node, child: Node) -> float:
+        if child.N == 0:
+            return math.inf
+        q = child.W / child.N
+        explore = self.c * math.log(parent.N) / child.N
+        return q + explore
+
+
+class UCTNoLog(SelectionPolicy):
+    """V3 – bỏ ln: Q + c / sqrt(N_i).
+
+    Số hạng khám phá KHÔNG phụ thuộc N_parent: một nhánh bị bỏ quên thì điểm của nó
+    đứng yên mãi, không tăng lên -> có thể không bao giờ được thăm lại (mất hội tụ).
+    """
+
+    def __init__(self, c: float = 1.0):
+        self.c = c
+
+    def score(self, parent: Node, child: Node) -> float:
+        if child.N == 0:
+            return math.inf
+        q = child.W / child.N
+        explore = self.c / math.sqrt(child.N)
+        return q + explore
+
+
+class UCTPoly(SelectionPolicy):
+    """V4 – khám phá đa thức: Q + c * sqrt(N_parent) / (1 + N_i).
+
+    sqrt(N_parent) tăng nhanh hơn nhiều so với sqrt(ln N_parent)
+    -> khám phá mạnh: hợp với nút gốc (chỉ cần chọn đúng 1 nước), lãng phí ở tầng sâu.
+    """
+
+    def __init__(self, c: float = 1.0):
+        self.c = c
+
+    def score(self, parent: Node, child: Node) -> float:
+        if child.N == 0:
+            return math.inf
+        q = child.W / child.N
+        explore = self.c * math.sqrt(parent.N) / (1 + child.N)
+        return q + explore
