@@ -1,0 +1,74 @@
+Chạy 30 đoạn với 18 tiến trình song song...
+  [maxN-vs-maxWN it=300 ván 070-079] W/D/L = 4/0/6  điểm A = 0.40  (7s)
+  [maxN-vs-maxWN it=300 ván 040-049] W/D/L = 7/0/3  điểm A = 0.70  (9s)
+  [maxN-vs-maxWN it=300 ván 010-019] W/D/L = 5/0/5  điểm A = 0.50  (9s)
+  [maxN-vs-maxWN it=300 ván 060-069] W/D/L = 5/0/5  điểm A = 0.50  (9s)
+  [maxN-vs-maxWN it=300 ván 050-059] W/D/L = 6/0/4  điểm A = 0.60  (9s)
+  [maxN-vs-maxWN it=300 ván 000-009] W/D/L = 3/0/7  điểm A = 0.30  (10s)
+  [maxN-vs-maxWN it=300 ván 020-029] W/D/L = 6/0/4  điểm A = 0.60  (10s)
+  [maxN-vs-maxWN it=300 ván 030-039] W/D/L = 7/0/3  điểm A = 0.70  (10s)
+  [maxN-vs-maxWN it=100 ván 000-009] W/D/L = 3/0/7  điểm A = 0.30  (4s)
+  [maxN-vs-maxWN it=100 ván 010-019] W/D/L = 7/0/3  điểm A = 0.70  (4s)
+  [maxN-vs-maxWN it=100 ván 020-029] W/D/L = 4/0/6  điểm A = 0.40  (4s)
+  [maxN-vs-maxWN it=100 ván 030-039] W/D/L = 1/0/9  điểm A = 0.10  (4s)
+  [maxN-vs-maxWN it=100 ván 040-049] W/D/L = 2/0/8  điểm A = 0.20  (4s)
+  [maxN-vs-maxWN it=100 ván 050-059] W/D/L = 6/0/4  điểm A = 0.60  (4s)
+  [maxN-vs-maxWN it=300 ván 080-089] W/D/L = 5/0/5  điểm A = 0.50  (9s)
+  [maxN-vs-maxWN it=100 ván 060-069] W/D/L = 7/0/3  điểm A = 0.70  (4s)
+  [maxN-vs-maxWN it=100 ván 070-079] W/D/L = 4/0/6  điểm A = 0.40  (4s)
+  [maxN-vs-maxWN it=100 ván 080-089] W/D/L = 2/0/8  điểm A = 0.20  (4s)
+  [maxN-vs-maxWN it=100 ván 090-099] W/D/L = 8/0/2  điểm A = 0.80  (4s)
+  [maxN-vs-maxWN it=300 ván 090-099] W/D/L = 5/0/5  điểm A = 0.50  (9s)
+  [maxN-vs-maxWN it=1000 ván 060-069] W/D/L = 5/0/5  điểm A = 0.50  (21s)
+  [maxN-vs-maxWN it=1000 ván 090-099] W/D/L = 6/0/4  điểm A = 0.60  (21s)
+  [maxN-vs-maxWN it=1000 ván 040-049] W/D/L = 5/0/5  điểm A = 0.50  (22s)
+  [maxN-vs-maxWN it=1000 ván 020-029] W/D/L = 6/0/4  điểm A = 0.60  (22s)
+  [maxN-vs-maxWN it=1000 ván 010-019] W/D/L = 3/0/7  điểm A = 0.30  (23s)
+  [maxN-vs-maxWN it=1000 ván 000-009] W/D/L = 6/0/4  điểm A = 0.60  (23s)
+  [maxN-vs-maxWN it=1000 ván 070-079] W/D/L = 3/0/7  điểm A = 0.30  (23s)
+  [maxN-vs-maxWN it=1000 ván 030-039] W/D/L = 5/0/5  điểm A = 0.50  (23s)
+  [maxN-vs-maxWN it=1000 ván 050-059] W/D/L = 9/0/1  điểm A = 0.90  (24s)
+  [maxN-vs-maxWN it=1000 ván 080-089] W/D/L = 6/0/4  điểm A = 0.60  (24s)
+Xong sau 0.4 phút.
+Đã gộp 30 file -> /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e4.csv (300 ván)
+
+TỔNG KẾT (A = max-N, B = max-W/N; điểm A > 0.5 nghĩa là max-N tốt hơn):
+
+  ô                                            W/D/L  điểm A    it/s A    it/s B
+  maxN-vs-maxWN it=100                    44/  0/ 56    0.44     8,990     8,984
+  maxN-vs-maxWN it=300                    53/  0/ 47    0.53     7,506     7,522
+  maxN-vs-maxWN it=1000                   54/  0/ 46    0.54     7,421     7,423
+Liệt kê trạng thái 3x3 và tính nước tối ưu bằng solver...
+  4520 trạng thái (mong đợi 4 520)
+Chạy 25 task (variant x iters x seed) với 18 tiến trình...
+  [     c=1.4 it=  10 seed=2] chọn sai  594/4520 (0.1314) | max-W/N sai 444, khác nhau 1419
+  [     c=1.4 it=  10 seed=1] chọn sai  614/4520 (0.1358) | max-W/N sai 493, khác nhau 1404
+  [     c=1.4 it=  10 seed=0] chọn sai  633/4520 (0.1400) | max-W/N sai 497, khác nhau 1428
+  [     c=1.4 it=  10 seed=3] chọn sai  629/4520 (0.1392) | max-W/N sai 495, khác nhau 1418
+  [     c=1.4 it=  10 seed=4] chọn sai  628/4520 (0.1389) | max-W/N sai 496, khác nhau 1375
+  [     c=1.4 it=  20 seed=0] chọn sai  368/4520 (0.0814) | max-W/N sai 304, khác nhau 934
+  [     c=1.4 it=  20 seed=1] chọn sai  342/4520 (0.0757) | max-W/N sai 285, khác nhau 958
+  [     c=1.4 it=  20 seed=2] chọn sai  356/4520 (0.0788) | max-W/N sai 318, khác nhau 902
+  [     c=1.4 it=  20 seed=4] chọn sai  358/4520 (0.0792) | max-W/N sai 307, khác nhau 911
+  [     c=1.4 it=  20 seed=3] chọn sai  356/4520 (0.0788) | max-W/N sai 337, khác nhau 912
+  [     c=1.4 it=  50 seed=3] chọn sai  143/4520 (0.0316) | max-W/N sai 144, khác nhau 607
+  [     c=1.4 it=  50 seed=1] chọn sai  123/4520 (0.0272) | max-W/N sai 123, khác nhau 634
+  [     c=1.4 it=  50 seed=0] chọn sai  139/4520 (0.0308) | max-W/N sai 131, khác nhau 603
+  [     c=1.4 it=  50 seed=2] chọn sai  138/4520 (0.0305) | max-W/N sai 137, khác nhau 621
+  [     c=1.4 it=  50 seed=4] chọn sai  136/4520 (0.0301) | max-W/N sai 118, khác nhau 589
+  [     c=1.4 it= 100 seed=2] chọn sai   82/4520 (0.0181) | max-W/N sai 78, khác nhau 588
+  [     c=1.4 it= 100 seed=1] chọn sai   83/4520 (0.0184) | max-W/N sai 77, khác nhau 573
+  [     c=1.4 it= 100 seed=0] chọn sai   97/4520 (0.0215) | max-W/N sai 98, khác nhau 552
+  [     c=1.4 it= 100 seed=3] chọn sai   79/4520 (0.0175) | max-W/N sai 70, khác nhau 541
+  [     c=1.4 it= 100 seed=4] chọn sai   78/4520 (0.0173) | max-W/N sai 77, khác nhau 550
+  [     c=1.4 it= 200 seed=1] chọn sai   48/4520 (0.0106) | max-W/N sai 49, khác nhau 577
+  [     c=1.4 it= 200 seed=2] chọn sai   37/4520 (0.0082) | max-W/N sai 36, khác nhau 591
+  [     c=1.4 it= 200 seed=0] chọn sai   51/4520 (0.0113) | max-W/N sai 52, khác nhau 575
+  [     c=1.4 it= 200 seed=3] chọn sai   30/4520 (0.0066) | max-W/N sai 30, khác nhau 552
+  [     c=1.4 it= 200 seed=4] chọn sai   49/4520 (0.0108) | max-W/N sai 49, khác nhau 539
+Xong sau 0.2 phút -> /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e4_3x3.csv
+
+  Tỷ lệ chọn sai (trung bình các seed) – /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e4_3x3.csv
+       variant       10       20       50      100      200
+         c=1.4   0.1371   0.0788   0.0300   0.0185   0.0095
+  (cột n_wrong = max-N, n_wrong_maxWN = max-W/N, n_differ = số trạng thái hai quy tắc chọn khác nhau)
