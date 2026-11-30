@@ -50,6 +50,18 @@ def make_mcts(c, iterations=None, time_limit=None, rollout="random", final="maxN
     return MCTSAgent(UCT(c), ro, fm, iterations=iterations, time_limit=time_limit, seed=seed)
 
 
+def make_vp(c, use_variance, lam, tau, iterations=None, time_limit=None, seed=0):
+    """MCTS dùng UCT-VP (K33) với rollout ngẫu nhiên, max-N. Cấu hình 'UCT' = use_variance=False, lam=0."""
+    from tttai.agents.uctvp import UCTVP, MCTSAgentVP
+    return MCTSAgentVP(UCTVP(c, use_variance, lam, tau), RandomRollout(), MaxN(),
+                       iterations=iterations, time_limit=time_limit, seed=seed)
+
+
+def describe_vp(name, c, use_variance, lam, tau, iterations=None, time_limit=None):
+    budget = f"iters={iterations}" if iterations is not None else f"time={time_limit}"
+    return f"{name};c={c};var={int(use_variance)};lam={lam};tau={tau:.4g};{budget}"
+
+
 def make_opponent(cfg_opp, seed=0):
     """Đối thủ cố định theo cfg_opp["type"]:
       "alphabeta": Alpha-Beta của A [LT 6.1]  -> !!! hàm khởi tạo của A khác thì chỉ sửa chỗ này !!!
