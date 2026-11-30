@@ -41,3 +41,17 @@ class MaxN(FinalMoveRule):
 
         # Bước 3: phá hòa ngẫu nhiên có seed, trả về NƯỚC ĐI (int) chứ không phải Node
         return rng.choice(best_children).move
+
+
+class MaxWN(FinalMoveRule):
+    """max-W/N: chọn con của gốc có tỷ lệ điểm W/N cao nhất (dùng cho E4 so sánh với max-N).
+
+    Điểm yếu (lý do max-N thường tốt hơn [KTN 7.7]): một nhánh chỉ được thăm 1–2 lần mà
+    tình cờ thắng có W/N = 1.0 và được chọn, dù chưa đủ bằng chứng. Con chưa thăm (N=0) bị bỏ qua.
+    """
+
+    def pick(self, root: Node, rng) -> int:
+        visited = [ch for ch in root.children if ch.N > 0]
+        best = max(ch.W / ch.N for ch in visited)
+        best_children = [ch for ch in visited if ch.W / ch.N == best]
+        return rng.choice(best_children).move
