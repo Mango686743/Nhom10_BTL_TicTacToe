@@ -1,7 +1,7 @@
 """make_figures.py – K32: sinh hình cho báo cáo từ CSV trong results/raw/ -> results/figures/ (PDF + PNG).
 
 Chạy ở gốc repo:  python analysis/make_figures.py
-  - Hình 2 (E2b, RQ2): tỷ lệ trạng thái 3x3 chọn sai theo iteration (trục log).       <- results/raw/e2b.csv (của A)
+  - Hình 2 (E2b, RQ2): tỷ lệ trạng thái 3x3 chọn sai theo iteration (trục log).  <- results/raw_A/e2b_summary*.csv (của A)
   - Hình 3 (E3, RQ3) : tỷ lệ điểm theo iteration (trục log), mỗi c một đường,
                        thanh sai số = khoảng tin cậy Wilson 95% [KTN 5.5].            <- results/raw/e3.csv
   - Hình 3b (E3 phần 3x3, phụ): tỷ lệ chọn sai theo iteration, mỗi c một đường.       <- results/raw/e3_3x3.csv
@@ -120,20 +120,78 @@ def plot_error_lines(data, name, legend_title=None, order=None):
 
 
 # ======================================================================
-#  Hình 2 – E2b
+#  Hình 2 – E2b (đọc thẳng file của A trong results/raw_A/)
 # ======================================================================
+E2B_GLOB = ("results/raw_A", "e2b_summary*.csv")     # e2b_summary.csv, e2b_summary_s1.csv ... _s4.csv
+ITER_COLS = ["iters", "iterations", "iteration", "n_iters", "budget"]
+WRONG_COLS = ["n_wrong", "wrong", "n_wrong_states", "num_wrong", "errors"]
+TOTAL_COLS = ["n_states", "states", "total", "n_total"]
+RATE_COLS = ["error_rate", "wrong_rate", "err_rate", "rate", "frac_wrong", "wrong_frac"]
+VARIANT_COLS = ["variant", "c", "config"]
+
+
+def _first(cols, names):
+    return next((c for c in names if c in cols), None)
+
+
+def load_e2b_summaries():
+    """Đọc mọi file e2b_summary*.csv của A. Tự nhận tên cột; seed lấy từ cột 'seed' nếu có,
+    không thì từ hậu tố tên file (_s1.._s4; không hậu tố = seed 0). Bỏ trùng theo (variant, iters, seed).
+    In ra dữ liệu thô của file đầu tiên và kết quả nhận dạng của từng file để bạn tự kiểm tra."""
+    import re
+    files = sorted((ROOT / E2B_GLOB[0]).glob(E2B_GLOB[1]))
+    if not files:
+        return None
+    data, seen = defaultdict(lambda: defaultdict(list)), set()
+    with open(files[0]) as f:
+        head = [next(f, "").rstrip() for _ in range(3)]
+    print(f"  Dữ liệu thô ({files[0].name}, 3 dòng đầu):")
+    for line in head:
+        print("    " + line)
+    for path in files:
+        with open(path) as f:
+            reader = csv.DictReader(f)
+            cols = reader.fieldnames or []
+            ic, wc, tc, rc = (_first(cols, ITER_COLS), _first(cols, WRONG_COLS),
+                              _first(cols, TOTAL_COLS), _first(cols, RATE_COLS))
+            vc = _first(cols, VARIANT_COLS)
+            if ic is None or not ((wc and tc) or rc):
+                raise ValueError(f"{path.name}: không nhận ra cột iteration / số sai / tổng. Cột đang có: {cols}")
+            m = re.search(r"_s(\d+)\.csv$", path.name)
+            file_seed = int(m.group(1)) if m else 0
+            n_rows, its, seeds = 0, set(), set()
+            for r in reader:
+                seed = int(r["seed"]) if r.get("seed") not in (None, "") else file_seed
+                v = r[vc] if vc else "UCT"
+                it = int(float(r[ic]))
+                if (v, it, seed) in seen:
+                    continue
+                seen.add((v, it, seed))
+                rate = int(float(r[wc])) / int(float(r[tc])) if (wc and tc) else float(r[rc])
+                data[v][it].append(rate)
+                n_rows += 1; its.add(it); seeds.add(seed)
+            print(f"  {path.name:24s} cột: iter='{ic}', sai='{wc or rc}', tổng='{tc or '-'}'"
+                  f"{', nhánh=' + repr(vc) if vc else ''} | {n_rows} dòng mới, seed {sorted(seeds)}, iteration {sorted(its)}")
+    return data
+
+
 def fig2():
     print("\n=== Hình 2 (E2b): tỷ lệ chọn sai trên 3x3 theo iteration ===")
-    path = RAW / "e2b.csv"
-    if not path.exists():
-        print(f"  BỎ QUA: chưa có {path}. Nếu file E2b của A ở chỗ khác hoặc tên khác, sửa biến 'path' trong fig2().")
-        return
     try:
-        data = load_error_csv(path)
+        data = load_e2b_summaries()
     except ValueError as e:
         print("  BỎ QUA:", e)
         return
+    if data is None:
+        print(f"  BỎ QUA: không thấy {E2B_GLOB[0]}/{E2B_GLOB[1]}")
+        return
+    n_seeds = {len(v) for d in data.values() for v in d.values()}
+    print(f"  Số seed ở mỗi mức iteration: {sorted(n_seeds)} (LT 6.4: 5 seed)")
     plot_error_lines(data, "fig2_never_lose")
+    for v, d in data.items():
+        zero = [i for i in sorted(d) if max(d[i]) == 0]
+        print(f"  -> {v}: ngân sách nhỏ nhất mà MỌI seed đều chọn sai 0 trạng thái: "
+              f"{zero[0] if zero else 'chưa đạt trong các mức đã chạy'}  [kết luận cần rút ra, LT 6.4]")
 
 
 # ======================================================================
