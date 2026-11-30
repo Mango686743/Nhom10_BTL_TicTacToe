@@ -1,0 +1,11 @@
+exp_id,game_id,seed,m,n,k,agent_a,config_a,agent_b,config_b,a_is_x,result_a,num_moves,time_a,time_b,nodes_a,nodes_b
+e7,0,73040,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,True,loss,24,0.598119,0.458533,3300,3300
+e7,1,73041,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,False,loss,29,0.652551,0.56579,3900,4200
+e7,2,73042,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,True,win,17,0.405884,0.309821,2400,2100
+e7,3,73043,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,False,win,22,0.46665,0.407128,3000,3000
+e7,4,73044,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,True,loss,18,0.415138,0.334792,2400,2400
+e7,5,73045,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,False,loss,17,0.351263,0.333389,2100,2400
+e7,6,73046,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,True,win,15,0.363441,0.260831,2100,1800
+e7,7,73047,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,False,loss,17,0.350384,0.329916,2100,2400
+e7,8,73048,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,True,loss,20,0.46644,0.384275,2700,2700
+e7,9,73049,9,9,5,mcts-vp,UCT+V;c=0.25;var=1;lam=0.0;tau=88.75;iters=300,mcts-vp,UCT;c=0.25;var=0;lam=0.0;tau=88.75;iters=300,False,loss,27,0.599683,0.522638,3600,3900

@@ -1,0 +1,146 @@
+========================================================================
+E7 – ĐÁNH GIÁ CÙNG ITERATION (A = cấu hình, B = UCT đã tinh chỉnh)
+Chạy 90 đoạn với 18 tiến trình song song...
+  [UCT+V-vs-UCT it=300 ván 000-009] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 010-019] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 020-029] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 030-039] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 040-049] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 000-009] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 070-079] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 080-089] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 060-069] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 090-099] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 010-019] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 040-049] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 050-059] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 020-029] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 030-039] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 090-099] đã có, bỏ qua
+  [UCT+V-vs-UCT it=300 ván 050-059] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 000-009] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 080-089] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 070-079] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 030-039] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 020-029] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 060-069] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 040-049] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 010-019] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 050-059] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 090-099] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 080-089] đã có, bỏ qua
+  [UCT+V-vs-UCT it=1000 ván 060-069] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 010-019] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 020-029] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 040-049] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 050-059] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 030-039] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 070-079] đã có, bỏ qua
+  [UCT+V-vs-UCT it=3000 ván 070-079] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 090-099] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 060-069] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 010-019] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 020-029] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 000-009] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 030-039] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 070-079] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 000-009] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 060-069] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 050-059] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 080-089] đã có, bỏ qua
+  [UCT+P-vs-UCT it=300 ván 080-089] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 000-009] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 090-099] đã có, bỏ qua
+  [UCT+P-vs-UCT it=1000 ván 040-049] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 010-019] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 050-059] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 020-029] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 030-039] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 060-069] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 040-049] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 070-079] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 080-089] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 010-019] đã có, bỏ qua
+  [UCT+P-vs-UCT it=3000 ván 090-099] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 020-029] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 000-009] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 040-049] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 060-069] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 070-079] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 090-099] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 050-059] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 010-019] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 020-029] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 030-039] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 040-049] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 050-059] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 000-009] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 070-079] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 080-089] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 080-089] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 060-069] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=1000 ván 090-099] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 000-009] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 020-029] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 030-039] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 040-049] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 070-079] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 050-059] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 080-089] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 060-069] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 010-019] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=3000 ván 090-099] đã có, bỏ qua
+  [UCT-VP-vs-UCT it=300 ván 030-039] đã có, bỏ qua
+Xong sau 0.0 phút.
+Đã gộp 90 file -> /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e7.csv (900 ván)
+
+TỔNG KẾT (điểm A > 0.5: cấu hình tốt hơn UCT; CÓ Ý NGHĨA nếu cả khoảng tin cậy 95% > 0.5):
+  UCT+V-vs-UCT it=300           48/  0/ 52  điểm 0.48 [0.38, 0.58]  it/s A   5,903  B   7,122  -> chưa phân biệt được
+  UCT+V-vs-UCT it=1000          51/  0/ 49  điểm 0.51 [0.41, 0.61]  it/s A   5,291  B   6,620  -> chưa phân biệt được
+  UCT+V-vs-UCT it=3000          48/  0/ 52  điểm 0.48 [0.38, 0.58]  it/s A   4,147  B   5,523  -> chưa phân biệt được
+  UCT+P-vs-UCT it=300           66/  0/ 34  điểm 0.66 [0.56, 0.75]  it/s A   5,874  B   6,313  -> CÓ Ý NGHĨA (tốt hơn)
+  UCT+P-vs-UCT it=1000          61/  0/ 39  điểm 0.61 [0.51, 0.70]  it/s A   5,132  B   5,423  -> CÓ Ý NGHĨA (tốt hơn)
+  UCT+P-vs-UCT it=3000          53/  0/ 47  điểm 0.53 [0.43, 0.62]  it/s A   4,934  B   5,205  -> chưa phân biệt được
+  UCT-VP-vs-UCT it=300          66/  0/ 34  điểm 0.66 [0.56, 0.75]  it/s A   4,432  B   5,644  -> CÓ Ý NGHĨA (tốt hơn)
+  UCT-VP-vs-UCT it=1000         61/  0/ 39  điểm 0.61 [0.51, 0.70]  it/s A   4,215  B   5,432  -> CÓ Ý NGHĨA (tốt hơn)
+  UCT-VP-vs-UCT it=3000         53/  0/ 47  điểm 0.53 [0.43, 0.62]  it/s A   5,180  B   6,892  -> chưa phân biệt được
+========================================================================
+E7 – ĐÁNH GIÁ CÙNG THỜI GIAN (A = cấu hình, B = UCT đã tinh chỉnh)
+Chạy 30 đoạn với 10 tiến trình song song...
+  [UCT+V-vs-UCT t=1.0s ván 070-079] W/D/L = 3/0/7  điểm A = 0.30  (102s)
+  [UCT+V-vs-UCT t=1.0s ván 000-009] W/D/L = 6/0/4  điểm A = 0.60  (113s)
+  [UCT+V-vs-UCT t=1.0s ván 020-029] W/D/L = 3/0/7  điểm A = 0.30  (116s)
+  [UCT+V-vs-UCT t=1.0s ván 030-039] W/D/L = 4/0/6  điểm A = 0.40  (121s)
+  [UCT+V-vs-UCT t=1.0s ván 050-059] W/D/L = 5/0/5  điểm A = 0.50  (132s)
+  [UCT+V-vs-UCT t=1.0s ván 010-019] W/D/L = 4/0/6  điểm A = 0.40  (143s)
+  [UCT+V-vs-UCT t=1.0s ván 060-069] W/D/L = 3/0/7  điểm A = 0.30  (146s)
+  [UCT+V-vs-UCT t=1.0s ván 080-089] W/D/L = 5/0/5  điểm A = 0.50  (148s)
+  [UCT+V-vs-UCT t=1.0s ván 040-049] W/D/L = 4/0/6  điểm A = 0.40  (173s)
+  [UCT+P-vs-UCT t=1.0s ván 010-019] W/D/L = 2/0/8  điểm A = 0.20  (111s)
+  [UCT+P-vs-UCT t=1.0s ván 000-009] W/D/L = 4/0/6  điểm A = 0.40  (135s)
+  [UCT+P-vs-UCT t=1.0s ván 020-029] W/D/L = 9/0/1  điểm A = 0.90  (124s)
+  [UCT+V-vs-UCT t=1.0s ván 090-099] W/D/L = 2/2/6  điểm A = 0.30  (243s)
+  [UCT+P-vs-UCT t=1.0s ván 030-039] W/D/L = 7/0/3  điểm A = 0.70  (128s)
+  [UCT+P-vs-UCT t=1.0s ván 050-059] W/D/L = 6/0/4  điểm A = 0.60  (137s)
+  [UCT+P-vs-UCT t=1.0s ván 060-069] W/D/L = 6/0/4  điểm A = 0.60  (143s)
+  [UCT+P-vs-UCT t=1.0s ván 070-079] W/D/L = 6/0/4  điểm A = 0.60  (173s)
+  [UCT+P-vs-UCT t=1.0s ván 040-049] W/D/L = 6/1/3  điểm A = 0.65  (199s)
+  [UCT+P-vs-UCT t=1.0s ván 080-089] W/D/L = 7/0/3  điểm A = 0.70  (162s)
+  [UCT+P-vs-UCT t=1.0s ván 090-099] W/D/L = 6/0/4  điểm A = 0.60  (133s)
+  [UCT-VP-vs-UCT t=1.0s ván 020-029] W/D/L = 5/0/5  điểm A = 0.50  (130s)
+  [UCT-VP-vs-UCT t=1.0s ván 010-019] W/D/L = 3/0/7  điểm A = 0.30  (140s)
+  [UCT-VP-vs-UCT t=1.0s ván 000-009] W/D/L = 7/0/3  điểm A = 0.70  (148s)
+  [UCT-VP-vs-UCT t=1.0s ván 040-049] W/D/L = 4/0/6  điểm A = 0.40  (115s)
+  [UCT-VP-vs-UCT t=1.0s ván 030-039] W/D/L = 4/0/6  điểm A = 0.40  (161s)
+  [UCT-VP-vs-UCT t=1.0s ván 050-059] W/D/L = 3/0/7  điểm A = 0.30  (150s)
+  [UCT-VP-vs-UCT t=1.0s ván 080-089] W/D/L = 4/0/6  điểm A = 0.40  (155s)
+  [UCT-VP-vs-UCT t=1.0s ván 060-069] W/D/L = 5/0/5  điểm A = 0.50  (206s)
+  [UCT-VP-vs-UCT t=1.0s ván 070-079] W/D/L = 1/1/8  điểm A = 0.15  (204s)
+  [UCT-VP-vs-UCT t=1.0s ván 090-099] W/D/L = 5/2/3  điểm A = 0.60  (267s)
+Xong sau 10.4 phút.
+Đã gộp 120 file -> /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e7.csv (1200 ván)
+
+TỔNG KẾT (điểm A > 0.5: cấu hình tốt hơn UCT; CÓ Ý NGHĨA nếu cả khoảng tin cậy 95% > 0.5):
+  UCT+V-vs-UCT t=1.0s           39/  2/ 59  điểm 0.40 [0.31, 0.50]  it/s A   7,181  B  10,782  -> kém hơn rõ
+  UCT+P-vs-UCT t=1.0s           59/  1/ 40  điểm 0.59 [0.50, 0.69]  it/s A   8,728  B   9,273  -> chưa phân biệt được
+  UCT-VP-vs-UCT t=1.0s          41/  3/ 56  điểm 0.42 [0.33, 0.52]  it/s A   7,969  B  12,547  -> chưa phân biệt được
