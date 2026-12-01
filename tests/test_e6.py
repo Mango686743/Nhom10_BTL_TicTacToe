@@ -7,7 +7,7 @@ sys.path.insert(0, "experiments")
 
 from common import all_states_3x3
 from e2_never_lose import bang_gia_tri
-from e6_variants import chay_best, dem_sai
+from e6_variants import chay_best, dem_sai, doc_c_star
 
 from tttai.agents.selection import UCT
 
@@ -32,3 +32,12 @@ def test_chay_best_chon_c_sai_it_nhat(tmp_path):
     assert len(dong) == 1
     assert dong[0]["variant"] == "V2"
     assert float(dong[0]["c_star"]) == 0.5
+
+
+
+
+def test_doc_c_star(tmp_path):
+    (tmp_path / "e6_best_c.csv").write_text(
+        "variant,c_star,mean_wrong_rate,n_runs\nV1,0.5,0.008,6\nV4,0.25,0.007,6\n",
+        encoding="utf-8")
+    assert doc_c_star(tmp_path) == {"V1": 0.5, "V4": 0.25}
