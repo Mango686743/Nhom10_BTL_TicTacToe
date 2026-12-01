@@ -95,32 +95,57 @@ class HeuristicRollout(RolloutPolicy):
                 front.update(j for j in neighbors(i, m, n, self.radius) if b[j] == 0)
         return front
 
-    def choose(self, state: MNKState, rng, frontier: set | None = None) -> int:
-        """Chọn MỘT nước theo luật ở trên (không sửa state). frontier: truyền vào để khỏi tính lại."""
+    @staticmethod
+    def _scan_tactics(state: MNKState, cells) -> dict:
+        """{+1: ô mà X đặt vào thì thắng ngay, -1: ô mà O đặt vào thì thắng ngay}, xét trong `cells`."""
+        b, m, n, k = state.board, state.m, state.n, state.k
+        return {p: {mv for mv in cells if b[mv] == 0 and completes_line(b, m, n, k, mv, p)} for p in (1, -1)}
+
+    def choose(self, state: MNKState, rng, frontier: set | None = None, tactics: dict | None = None) -> int:
+        """Chọn MỘT nước theo luật ở trên (không sửa state).
+        frontier, tactics: run() truyền vào bản cập nhật tăng dần để khỏi tính lại từ đầu mỗi bước."""
         legal = state.legal_moves()
         if rng.random() < self.epsilon:                       # nhánh epsilon: ngẫu nhiên hoàn toàn
             return rng.choice(legal)
         if frontier is None:
             frontier = self._frontier(state)
-        b, m, n, k = state.board, state.m, state.n, state.k
+        if tactics is None:
+            tactics = self._scan_tactics(state, frontier)
         me = state.to_move
-        cand = sorted(frontier)                               # sắp xếp -> kết quả không phụ thuộc thứ tự set (tái lập theo seed)
-        wins = [mv for mv in cand if completes_line(b, m, n, k, mv, me)]
-        if wins:
-            return rng.choice(wins)                           # (1) thắng ngay
-        blocks = [mv for mv in cand if completes_line(b, m, n, k, mv, -me)]
-        if blocks:
-            return rng.choice(blocks)                         # (2) chặn ngay
-        if cand:
-            return rng.choice(cand)                           # (3) lân cận
+        # Duyệt set số nguyên: thứ tự cố định giữa các lần chạy (hash của int là chính nó) -> tái lập theo seed.
+        if tactics[me]:
+            return rng.choice(tuple(tactics[me]))             # (1) thắng ngay
+        if tactics[-me]:
+            return rng.choice(tuple(tactics[-me]))            # (2) chặn ngay
+        if frontier:
+            return rng.choice(tuple(frontier))                # (3) lân cận
         return rng.choice(legal)                              # bàn trống: chưa có lân cận
 
     def run(self, state: MNKState, rng) -> int:
+        """Chơi đến hết ván. Lân cận và tập ô thắng ngay được CẬP NHẬT TĂNG DẦN:
+        đặt quân ở `mv` chỉ có thể đổi trạng thái thắng/không thắng của các ô trống nằm trên 4 đường đi qua `mv`,
+        trong phạm vi k-1 ô (ô xa hơn không cùng một hàng k ô với `mv`) -> chỉ kiểm tra lại các ô đó."""
         frontier = self._frontier(state)                      # tính 1 lần, sau đó cập nhật dần
+        tactics = self._scan_tactics(state, frontier)
+        m, n, k = state.m, state.n, state.k
         while not state.is_terminal():
-            mv = self.choose(state, rng, frontier)
+            mv = self.choose(state, rng, frontier, tactics)
             state.play(mv)
             frontier.discard(mv)
-            frontier.update(j for j in neighbors(mv, state.m, state.n, self.radius)
-                            if state.board[j] == 0)
+            frontier.update(j for j in neighbors(mv, m, n, self.radius) if state.board[j] == 0)
+            tactics[1].discard(mv)
+            tactics[-1].discard(mv)
+            r, c = divmod(mv, n)
+            touched = []
+            for dr, dc in DIRECTIONS:
+                for s in (1, -1):
+                    for d in range(1, k):
+                        rr, cc = r + s * d * dr, c + s * d * dc
+                        if not (0 <= rr < m and 0 <= cc < n):
+                            break
+                        touched.append(rr * n + cc)
+            upd = self._scan_tactics(state, touched)
+            for p in (1, -1):
+                tactics[p].difference_update(touched)
+                tactics[p] |= upd[p]
         return state.winner()

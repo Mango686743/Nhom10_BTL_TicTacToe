@@ -1,0 +1,12 @@
+{
+  "exp_id": "e4",
+  "board": [9, 9, 5],
+  "c": 1.4,
+  "budgets": [100, 300, 1000],
+  "games": 100,
+  "chunk": 10,
+  "seed0": 40000,
+  "random_open": true,
+  "board3": {"c": 1.4, "iterations": [10, 20, 50, 100, 200], "seeds": [0, 1, 2, 3, 4]},
+  "workers": null
+}

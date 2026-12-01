@@ -18,9 +18,11 @@ Hai bước [K25]:
      Chạy đủ 24 ô song song -> results/raw/e3/*.csv (mỗi ô một file) -> gộp thành results/raw/e3.csv.
      Máy tắt giữa chừng: chạy lại đúng lệnh này, các ô đã xong sẽ được bỏ qua.
 
+Phần 3x3 (tỷ lệ chọn sai theo c, đấu bộ giải hoàn hảo thì không thể thắng nên dùng độ đo này [LT 6.5]):
+     python experiments/e3_c_iters.py --part3x3      -> results/raw/e3_3x3.csv
+
 Mọi ô dùng CÙNG seed0 -> cùng 25 khai cuộc, cùng seed ván: khác biệt giữa các ô chỉ đến từ (c, iteration),
 không phải do may rủi khai cuộc (kỹ thuật "common random numbers").
-Phần 3x3 của E3 (tỷ lệ chọn sai theo c) dùng lại script vét cạn E2b của A với tham số c.
 """
 import argparse
 import sys
@@ -28,7 +30,7 @@ from functools import partial
 from pathlib import Path
 
 from exp_common import (describe_opponent, load_config, make_mcts, make_opponent, merge_parts,
-                        run_cells, summarize)
+                        print_error_table, run_cells, run_error_rate, summarize)
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = None          # nạp trong main() theo --config
@@ -65,6 +67,8 @@ def make_cells(c_values, iter_list, games, part_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", action="store_true", help="chạy thử 10 ván ở 2 đầu ngân sách")
+    ap.add_argument("--part3x3", action="store_true",
+                    help="phần 3x3: tỷ lệ chọn sai trên 4 520 trạng thái theo từng c [LT 6.5]")
     ap.add_argument("--workers", type=int, default=None, help="số tiến trình song song")
     ap.add_argument("--config", default=str(ROOT / "experiments/configs/e3.json"),
                     help="file cấu hình (mặc định e3.json; chạy khói: e3_smoke.json)")
@@ -77,6 +81,14 @@ def main():
     print(f"E3 | bàn {CFG['board']} | đối thủ: {describe_opponent(opp)}")
     print("=" * 70)
 
+    if args.part3x3:
+        b3 = CFG["board3"]
+        variants = {f"c={c}": partial(make_mcts, c, rollout="random", final="maxN") for c in CFG["c_values"]}
+        out = ROOT / f"results/raw/{CFG['exp_id']}_3x3.csv"
+        run_error_rate(CFG["exp_id"], variants, b3["iterations"], b3["seeds"], out, workers)
+        print_error_table(out)
+        return
+
     if args.pilot:
         p = CFG["pilot"]
         tag = describe_opponent(opp).replace(";", "_").replace("=", "")
@@ -84,8 +96,8 @@ def main():
         part_dir.mkdir(parents=True, exist_ok=True)
         cells = make_cells([p["c"]], p["iterations"], p["games"], part_dir)
         run_cells(cells, workers)
-        lo = summarize(Path(cells[0]["part"]))["score"]
-        hi = summarize(Path(cells[-1]["part"]))["score"]
+        lo = summarize([cells[0]["part"]])["score"]
+        hi = summarize([cells[-1]["part"]])["score"]
         print("\n----- KẾT LUẬN CHẠY THỬ -----")
         print(f"  MCTS {p['iterations'][0]} it: điểm {lo:.2f} | MCTS {p['iterations'][-1]} it: điểm {hi:.2f}")
         if lo >= p["ceiling"]:

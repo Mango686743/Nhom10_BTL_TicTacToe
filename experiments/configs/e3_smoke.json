@@ -31,5 +31,13 @@
     "ceiling": 0.9,
     "floor": 0.1
   },
-  "workers": 2
+  "workers": 2,
+  "board3": {
+    "iterations": [
+      10
+    ],
+    "seeds": [
+      0
+    ]
+  }
 }

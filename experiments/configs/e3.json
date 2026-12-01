@@ -38,5 +38,22 @@
     "floor": 0.1
   },
   "workers": null,
-  "_note_opponent": "A đã chốt đối thủ MCTS tham chiếu ở pilot K20 (docs/decisions.md): sửa c/iterations cho KHỚP quyết định đó"
+  "_note_opponent": "A đã chốt đối thủ MCTS tham chiếu ở pilot K20 (docs/decisions.md): sửa c/iterations cho KHỚP quyết định đó",
+  "board3": {
+    "iterations": [
+      10,
+      20,
+      50,
+      100,
+      200,
+      500
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
 }
