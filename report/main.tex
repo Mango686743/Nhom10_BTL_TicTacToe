@@ -18,6 +18,16 @@
 \usepackage{cite}
 \usepackage{url}
 \usepackage{xcolor}
+\usepackage{placeins}
+
+% Nới lỏng giới hạn đặt bảng/hình trong mỗi cột để tránh tràn hàng đợi
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\Eval}{\mathrm{Eval}}
@@ -35,10 +45,10 @@ An Empirical Study and a Variance- and Prior-Aware UCT}
 Hanoi, Vietnam\\
 25023144@vnu.edu.vn}
 \and
-\IEEEauthorblockN{Member B}
+\IEEEauthorblockN{Dinh Anh Vu}
 \IEEEauthorblockA{VNU University of Engineering and Technology\\
 Hanoi, Vietnam\\
-email-b@vnu.edu.vn}
+25020432@vnu.edu.vn}
 }
 
 \maketitle
@@ -49,26 +59,77 @@ email-b@vnu.edu.vn}
 % (5) kết luận.
 % ---------------------------------------------------------------------
 \begin{abstract}
-\TODO{Abstract ($\le$ 200 words) -- written last, must contain key numbers.}
+We study classical and Monte Carlo game-tree search on two $(m,n,k)$
+games: $3\times3$ Tic-Tac-Toe and a $9\times9$ board with five in a row.
+On the empty $3\times3$ board, alpha-beta with a centre-first move ordering
+visits 1.3\% of the 549{,}946 minimax nodes, and on $9\times9$ at depth~4 an
+evaluation-based ordering visits 0.38\%. An exhaustive test on all 4{,}520
+non-terminal $3\times3$ states shows that MCTS-UCT with 2{,}000 iterations
+never chooses a losing or otherwise non-optimal move, and it draws all 100
+games against a perfect player. On $9\times9$ we analyse the exploration
+constant, the final-move rule and a heuristic rollout policy, which scores
+0.69 at equal iterations but only 0.10 at equal time because it is about
+nine times slower. Replacing the exploration term of UCT shows that
+dropping the logarithm leaves errors that do not vanish with more
+iterations, as theory predicts. Finally, we propose UCT-VP, which adds a
+variance-based shrinkage factor and a heuristic prior to UCT. An ablation
+attributes its whole gain to the prior (score 0.66 against tuned UCT at
+300 iterations), while the variance factor never becomes active at the
+budgets we test.
 \end{abstract}
 
 \begin{IEEEkeywords}
 Minimax, alpha-beta pruning, Monte Carlo tree search, UCT,
 multi-armed bandit, Tic-Tac-Toe
 \end{IEEEkeywords}
+
 % =====================================================================
 \section{Introduction}
 \label{sec:intro}
-% [A] K51 (06/12) -- ~0.5 trang (~400 words)
-% Đoạn 1: bối cảnh -- trò chơi là môi trường chuẩn để nghiên cứu tìm kiếm
-%         có đối thủ; Minimax/Alpha-Beta cổ điển và MCTS hiện đại.
-% Đoạn 2: mục tiêu của bài + phạm vi: (3,3,3) và (9,9,5); KHÔNG gồm cờ tướng.
-% Đoạn 3: các câu hỏi nghiên cứu RQ1--RQ7 (dạng danh sách).
-% Đoạn 4: đóng góp (dạng gạch đầu dòng): kiểm chứng vét cạn "không bao giờ
-%         thua"; khảo sát c x iteration; phân tích max-N; biến thể UCT;
-%         đề xuất UCT-VP có ablation.
-% Đoạn 5: cấu trúc bài (Section II ... VIII).
-\TODO{Introduction.}
+Board games are the classical test bed for adversarial search: they have
+precise rules, a clear outcome and game trees large enough to make
+exhaustive search impossible~\cite{russell2020,herik2002}. Two families of
+algorithms dominate. Minimax with alpha-beta pruning searches the tree to a
+fixed depth and scores the frontier with a hand-crafted evaluation
+function~\cite{knuth1975}. Monte Carlo Tree Search (MCTS) instead grows the
+tree selectively and estimates values from simulated
+games~\cite{coulom2006,browne2012}; its UCT variant treats every node as a
+multi-armed bandit~\cite{kocsis2006,auer2002} and, combined with learned
+policies and values, underlies AlphaGo and
+AlphaZero~\cite{silver2016,silver2018}.
+
+This paper compares both families on two $(m,n,k)$ games that are small
+enough for thorough experiments in Python: $(3,3,3)$, i.e.\ Tic-Tac-Toe,
+and $(9,9,5)$, five in a row on a $9\times9$ board. We ask seven research
+questions:
+\begin{itemize}
+  \item[RQ1] How many nodes does alpha-beta save over minimax, and how much
+  does move ordering matter?
+  \item[RQ2] Does MCTS-UCT really never lose on $3\times3$, and from how
+  many iterations?
+  \item[RQ3] How do the exploration constant $c$ and the number of
+  iterations affect playing strength?
+  \item[RQ4] Should the final move maximise the visit count $N$ or the mean
+  reward $W/N$?
+  \item[RQ5] How much does a heuristic rollout policy help, at equal
+  iterations and at equal time?
+  \item[RQ6] How do variants of the UCT formula without the square root,
+  without the logarithm, or with polynomial exploration behave?
+  \item[RQ7] Does our proposed UCT-VP improve on UCT, and which of its
+  components is responsible?
+\end{itemize}
+Our contributions are: (i)~an exhaustive verification over all 4{,}520
+non-terminal $3\times3$ states of when MCTS stops making mistakes;
+(ii)~a study of $c$, the iteration budget, the final-move rule and rollouts
+on $9\times9$; (iii)~an empirical test of the theoretical predictions for
+four exploration terms; and (iv)~UCT-VP, a variance- and prior-aware UCT,
+with a component-wise ablation.
+
+Section~\ref{sec:background} reviews the background and
+Section~\ref{sec:problem} defines the games. Section~\ref{sec:methods}
+describes the algorithms, Section~\ref{sec:setup} the experimental setup,
+and Section~\ref{sec:results} the results, which are discussed in
+Section~\ref{sec:discussion}. Section~\ref{sec:conclusion} concludes.
 
 % =====================================================================
 \section{Background}
@@ -77,7 +138,6 @@ multi-armed bandit, Tic-Tac-Toe
 % ---------------------------------------------------------------------
 \subsection{Minimax and Alpha-Beta Pruning}
 \label{sec:bg-ab}
-% [A] K13 -- ĐÃ VIẾT (bản nháp, chờ B review)
 Tic-Tac-Toe and its generalisations are two-player, turn-taking,
 deterministic, zero-sum games of perfect information. Such a game can be
 represented as a game tree whose nodes are states, whose edges are moves,
@@ -130,7 +190,6 @@ search is interrupted~\cite{russell2020}.
 % ---------------------------------------------------------------------
 \subsection{Monte Carlo Tree Search}
 \label{sec:bg-mcts}
-% [B] K14 -- ĐÃ VIẾT (bản nháp, chờ A review)
 Flat Monte Carlo evaluation scores each legal move by the average outcome of
 random games played after it, but it spends the same effort on bad moves as
 on good ones and cannot see the opponent's best replies. Monte Carlo Tree
@@ -152,7 +211,6 @@ child}) is then played.
 % ---------------------------------------------------------------------
 \subsection{Multi-Armed Bandits and the UCB1 Formula}
 \label{sec:bg-bandit}
-% [B] K14 -- ĐÃ VIẾT (bản nháp, chờ A review) -- BONUS B1
 Choosing a child during selection is a $K$-armed bandit problem: arm~$i$
 returns rewards in $[0,1]$ with unknown mean $\mu_i$, and
 $\mu^\ast = \max_i \mu_i$. A policy is measured by its expected
@@ -207,12 +265,25 @@ Section~\ref{sec:m-uctvp}.
 % =====================================================================
 \section{Problem Formulation}
 \label{sec:problem}
-% [A] K21 (25/11) -- ~0.25 trang (~200 words)
-% Trò chơi (m,n,k) theo 6 thành phần: S0, To-Move, Actions, Result,
-% Is-Terminal, Utility. Luật ">= k quân là thắng". Hai cấu hình (3,3,3)
-% và (9,9,5) + lý do chọn 9x9 (tốc độ, LT 1.2). Giá trị lý thuyết đã biết:
-% (3,3,3) hòa; gomoku 15x15 người đi trước thắng~\cite{allis1994}.
-\TODO{Problem formulation.}
+An $(m,n,k)$ game is played on an $m\times n$ board by two players, X and
+O, who alternately place one stone on an empty cell; the first player to
+obtain $k$ or more of their stones in a row, column or diagonal wins, and the
+game is drawn when the board is full. Following~\cite{russell2020}, it is
+a search problem with the initial state $S_0$ (empty board, X to move);
+$\textsc{To-Move}(s)$, the player whose turn it is; $\textsc{Actions}(s)$,
+the empty cells; $\textsc{Result}(s,a)$, the state after placing a stone on
+$a$; $\textsc{Is-Terminal}(s)$, true when a player has $k$ in a row or the
+board is full; and $\textsc{Utility}(s)\in\{+1,0,-1\}$ for a win, draw or
+loss of X. A move only changes the four lines through its cell, so the
+terminal test inspects these lines alone.
+
+We use two configurations. $(3,3,3)$ has 5{,}478 legal states and is a
+known draw under optimal play, which allows exact verification. $(9,9,5)$
+has a branching factor of up to 81 and cannot be solved by our search; we
+chose it as a compromise between a board large enough for five-in-a-row
+tactics and one small enough for a Python implementation to play thousands
+of MCTS games. For comparison, free-style Gomoku on $15\times15$
+is a first-player win~\cite{allis1994}.
 
 % =====================================================================
 \section{Methods}
@@ -220,10 +291,6 @@ Section~\ref{sec:m-uctvp}.
 
 \subsection{Alpha-Beta with a Window-Based Evaluation}
 \label{sec:m-ab}
-% [A] K43 (03/12) -- ~0.3 trang
-% Cửa sổ k ô; điểm 10^{j-1}; cửa sổ chết; điểm thắng WIN - ply;
-% nước ứng viên bán kính 1; thứ tự theo move_delta; đào sâu lặp;
-% cách đếm nút.
 \textbf{Evaluation.} A \emph{window} is a run of $k$ consecutive cells in
 one of the four directions (horizontal, vertical and the two diagonals);
 the $3\times3$ board has 8 windows and the $9\times9$ board with $k=5$ has
@@ -260,19 +327,40 @@ root, so Minimax and alpha-beta are compared on the same scale.
 
 \subsection{MCTS-UCT}
 \label{sec:m-mcts}
-% [B] K45 (03/12) -- ~0.3 trang
-% Công thức UCT; thang điểm 1/0.5/0; quy ước góc nhìn khi backprop;
-% chọn nước cuối theo N lớn nhất (robust child).
-\TODO{Methods: MCTS-UCT.}
+Our MCTS builds a new tree from the current position for every move. Each
+iteration copies the position and performs the four steps of
+Section~\ref{sec:bg-mcts}. \emph{Selection} descends from the root while
+the current node is fully expanded, choosing the child that maximises the
+selection score, by default the UCT score~\eqref{eq:v1}; ties are broken at
+random. \emph{Expansion} removes one untried move at random from the node
+and adds the resulting child, so the tree grows by exactly one node per
+iteration. \emph{Simulation} plays the game to the end with the rollout
+policy. \emph{Backpropagation} walks back to the root; each node on the
+path increments $N_i$ and adds the reward $1$, $0.5$ or $0$ to $W_i$ from
+the viewpoint of the player who made the move into that node, so a parent
+always selects the child that is best for the player to move. The search
+stops after a fixed number of iterations or a time limit, and the final move
+is the root child with the largest $N_i$ (max-$N$) or, for comparison, the
+largest $W_i/N_i$ (max-$W/N$). Selection, rollout and final-move rules are
+interchangeable components, which makes the ablations below a matter of
+configuration.
 
 \subsection{Heuristic Rollout Policy}
 \label{sec:m-rollout}
-% [B] K45 -- ~0.15 trang: thắng ngay -> chặn ngay -> lân cận, epsilon=0.1.
-\TODO{Methods: heuristic rollout.}
+Uniformly random rollouts are cheap but unrealistic: a random player
+neither completes nor blocks a line of four. The heuristic policy chooses
+each rollout move by three rules: (1)~play an immediate win if one exists;
+(2)~otherwise block an immediate win of the opponent; (3)~otherwise play a
+random empty cell adjacent to an existing stone. With probability
+$\varepsilon=0.1$ the rules are skipped and a uniformly random cell is
+played, so rollouts from the same node do not become deterministic. Since
+a winning or blocking cell always touches a stone of the same line, rules
+(1) and (2) only need to examine the neighbourhood of the stones, and both
+the neighbourhood and the set of winning cells are updated incrementally
+after every move.
 
 \subsection{UCT Variants}
 \label{sec:m-variants}
-% [A] K43 -- ~0.15 trang: bảng V1--V4 + dự đoán lý thuyết.
 To test which parts of \eqref{eq:ucb1} matter in practice, we keep the
 exploitation term $Q_i=W_i/N_i$ and replace only the exploration term:
 \begin{align}
@@ -294,15 +382,41 @@ $c$ is tuned separately for each variant (Section~\ref{sec:setup}).
 
 \subsection{Proposed Method: UCT-VP}
 \label{sec:m-uctvp}
-% [B] K45 -- ~0.35 trang: động cơ (2 giả thiết bị vi phạm); công thức
-% rho_i và H_i; trường hợp đặc biệt = UCT; tính hội tụ; chi phí.
-\TODO{Methods: UCT-VP.}
+UCT-VP targets points (iii) and (iv) of Section~\ref{sec:bg-bandit}. It
+scores child~$i$ as
+\begin{equation}
+  \mathit{VP}_i = Q_i + c\,\rho_i\sqrt{\frac{\ln\Np}{N_i}}
+                + \lambda\,\frac{H_i}{N_i+1}.
+  \label{eq:uctvp}
+\end{equation}
+\textbf{Variance factor.} Let $\hat\sigma_i^2 = W^{(2)}_i/N_i - Q_i^2$ be the
+sample variance of the rewards, where $W^{(2)}_i$ is the sum of squared
+rewards. As in UCB1-Tuned~\cite{auer2002}, we bound the variance by
+$V_i = \hat\sigma_i^2 + \sqrt{2\ln\Np/N_i}$ and set
+$\rho_i=\min\{1,\sqrt{4V_i}\}$. Because $1/4$ is the largest variance of a
+reward in $[0,1]$, $\rho_i<1$ only for a child whose outcomes are nearly
+constant, for example a certain draw, and whose exploration should then be
+reduced~\cite{audibert2009}.
+\textbf{Prior.} $H_i = 1/(1+e^{-\Delta_i/\tau})\in(0,1)$, where $\Delta_i$
+is the change of the evaluation~\eqref{eq:eval} caused by move~$i$, seen
+from the player who makes it. The term $\lambda H_i/(N_i+1)$ is a
+progressive bias~\cite{chaslot2008,gelly2007}: it guides the search while
+$N_i$ is small and fades as real statistics accumulate.
+$H_i$ is computed once per node from the at most $4k$ windows through the
+cell, and $\rho_i$ costs a few arithmetic operations.
+\textbf{Properties.} With $\rho_i=1$ and $\lambda=0$, \eqref{eq:uctvp} is
+exactly UCT. For a neglected child, $V_i\ge\sqrt{2\ln\Np/N_i}$ grows with
+$\Np$, so eventually $\rho_i=1$ and its bonus grows as in UCT, while the
+prior term is bounded by $\lambda$; hence every move is still tried
+infinitely often. Switching the two components on and off gives four
+configurations for the ablation: UCT, UCT+V (variance only), UCT+P (prior
+only) and UCT-VP (both).
 
 % =====================================================================
 \section{Experimental Setup}
 \label{sec:setup}
 \textbf{Platform.} All code is written in Python~3.11 without third-party
-search libraries\footnote{Source code and raw data: https://github.com/Mango686743/Nhom10_BTL_TicTacToe.git.}.
+search libraries\footnote{Source code and raw data: \url{https://github.com/Mango686743/Nhom10_BTL_TicTacToe}.}.
 Experiments E1, E2 and E6 were run on machine~A
 (AMD Ryzen AI 7 H 350 w/ Radeon 860M (2.00 GHz), 16 logical cores) and E0, E3--E5 and E7 on
 machine~B (I7-13650HX); each experiment ran on one machine only,
@@ -328,17 +442,16 @@ every pair of games starts from the same random opening of two stones in
 the central $3\times3$ area, with colours swapped, which removes the
 first-move advantage and diversifies the games. E3 plays 50 games per
 configuration and E2a and E4--E7 100. Strength is reported as the score
-$(W+D/2)/n$ with a 95\% Wilson interval; a difference is called
-significant only if the interval excludes $0.5$. In a pilot on
-$9\times9$, MCTS with up to 5{,}000 iterations lost every game to
-alpha-beta of depth~1 or~2, so the fixed opponent in E3 is MCTS itself
-($c=1.4$, 1{,}000 iterations), which avoids this floor effect.
+$(W+D/2)/n$ with a 95\% Wilson interval; a difference is called significant
+only if the interval excludes $0.5$. In a pilot on $9\times9$, MCTS with
+up to 5{,}000 iterations lost every game to alpha-beta of depth~1 or~2, so
+the fixed opponent in E3 is MCTS itself ($c=1.4$, 1{,}000 iterations),
+which avoids this floor effect.
 
 \textbf{Search positions.} E1 uses 30 random $9\times9$ middle-game
-positions (6--12 random moves next to existing stones). For E7 we built 20
-$9\times9$ tactical positions with exactly one correct move (7 immediate
-wins, 7 forced blocks, 6 moves creating two winning threats), taken from
-MCTS self-play and verified by a depth-4 alpha-beta search.
+positions (6--12 random moves next to existing stones). E0 records the root
+statistics on the position given in the assignment and on a $9\times9$
+position with a forced block.
 
 \textbf{Tuning.} Constants are tuned on separate seeds and then evaluated
 on fresh ones, as with training and test sets. For E6, $c$ is chosen per
@@ -346,28 +459,17 @@ variant from $\{0.05,0.1,0.25,0.5,1,2,4\}$ by the mean non-optimal rate on
 the $3\times3$ states at 100 and 300 iterations (seeds 1000--1002);
 evaluation uses seeds 2000--2002. For E7, $c\in\{0.25,0.5,1,1.4,2\}$
 and $\lambda\in\{0.5,1,2\}$ are tuned with 40 games per setting at
-1{,}000 iterations against the reference MCTS, and the evaluation games use
-a disjoint range of seeds.
+1{,}000 iterations against the reference MCTS, $\tau$ is calibrated on
+self-play positions, and the evaluation games use a disjoint range of
+seeds.
 
 % =====================================================================
+\FloatBarrier
 \section{Results}
 \label{sec:results}
-% Mỗi kết quả: 1 bảng/hình + 2-4 câu nhận xét. Bảng/hình sinh tự động
-% bằng analysis/ -> results/tables, results/figures -> chép vào report/.
-% Mẫu chèn bảng tự sinh (bỏ % khi đã có file):
-%   \begin{table}[t]\centering
-%   \caption{...}\label{tab:nodes}
-%   \input{tables/t1_nodes.tex}
-%   \end{table}
-% Mẫu chèn hình (rộng 1 cột):
-%   \begin{figure}[t]\centering
-%   \includegraphics[width=\columnwidth]{figures/fig3_c_iters.pdf}
-%   \caption{...}\label{fig:c-iters}
-%   \end{figure}
 
 \subsection{Search Efficiency (RQ1)}
 \label{sec:r-nodes}
-% [A] K46 -- Bảng I: số nút Minimax vs Alpha-Beta (3x3; 9x9 độ sâu 1-4).
 Table~\ref{tab:nodes} confirms that alpha-beta returns the minimax value on
 every position while visiting far fewer nodes. On the empty $3\times3$
 board it needs 3.3\% of the 549{,}946 minimax nodes in natural order and
@@ -379,7 +481,7 @@ $3b\approx76$ nodes of the minimal alpha-beta tree for the mean branching
 factor $b\approx25$, showing that the ordering is nearly perfect, as
 predicted by the analysis of Knuth and Moore~\cite{knuth1975}.
 
-\begin{table}[t]\centering
+\begin{table}[!htbp]\centering
 \caption{Nodes visited. $3\times3$: empty board, full depth. $9\times9$: mean over
 30 random midgame positions, depth $d$, candidate moves within radius~1.
 AB: alpha-beta, natural order; AB-ord: heuristic order ($3\times3$) or
@@ -389,9 +491,9 @@ return the same value on every position.}
 \input{tables/t1_nodes.tex}
 \end{table}
 
+\FloatBarrier
 \subsection{Never Losing on $3\times3$ (RQ2)}
 \label{sec:r-neverlose}
-% [A] K46 -- Bảng II (W/D/L) + Hình 2 (tỷ lệ chọn sai theo iteration).
 MCTS never beats the perfect player (Table~\ref{tab:neverlose}), as
 expected for a drawn game, but its losses fall from 20 to 13, 1 and 0 as
 the budget grows from 100 to 2{,}000 iterations, while it wins 90--99 of
@@ -403,7 +505,7 @@ five seeds. Within this budget UCT therefore plays $3\times3$ perfectly
 from every reachable position, in line with its convergence
 guarantee~\cite{kocsis2006}.
 
-\begin{figure}[t]\centering
+\begin{figure}[!htbp]\centering
 \includegraphics[width=\columnwidth]{figures/fig2_never_lose.pdf}
 \caption{Fraction of the 4,520 non-terminal $3\times3$ states in which MCTS-UCT
 ($c=\sqrt2$) picks a losing move or any non-optimal move, versus iterations per move.
@@ -411,7 +513,7 @@ Mean over 5 seeds; error bars show the min--max range.}
 \label{fig:neverlose}
 \end{figure}
 
-\begin{table}[t]\centering
+\begin{table}[!htbp]\centering
 \caption{MCTS-UCT ($c=\sqrt2$) on $3\times3$. Columns 2--3: wins/draws/losses
 of MCTS in 100 games per opponent, alternating the first player. Losing
 states: number of the 4,520 non-terminal positions where MCTS picks a
@@ -419,25 +521,91 @@ losing move from a non-losing position; mean [min--max] over 5 seeds.}
 \label{tab:neverlose}
 \input{tables/t2_never_lose.tex}
 \end{table}
-
+\FloatBarrier
 \subsection{Effect of $c$ and the Number of Iterations (RQ3)}
 \label{sec:r-c}
-% [B] K47 -- Hình 3 + Bảng III.
-\TODO{Fig. 3, Table III.}
+Against the fixed MCTS opponent ($c=1.4$, 1{,}000 iterations), the score
+grows steadily with the budget for every $c$ (Fig.~\ref{fig:c-iters}),
+from at most 0.06 at 100 iterations to 0.90--0.96 at 5{,}000. The constant
+matters most at intermediate budgets: at 1{,}000 iterations $c=0.5$ scores
+0.82 [0.69, 0.90], whereas $c=1.4$, the same configuration as the opponent,
+scores 0.46 [0.33, 0.60], close to the expected 0.5
+(Table~\ref{tab:c-iters}). At 5{,}000 iterations all four constants win
+over 90\% of the games and their intervals overlap. On the $3\times3$
+states, $c=0.5$ also gives the fewest (or equally few) non-optimal moves at
+every budget (0.11\% against 0.47\% for $c=1.4$ at 500 iterations).
 
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\columnwidth]{figures/fig3_c_iters.pdf}
+\caption{Score of MCTS-UCT on $9\times9$ against the fixed opponent (MCTS,
+$c=1.4$, 1,000 iterations) versus its own iterations per move, one line per
+exploration constant $c$; 50 games per point, error bars are 95\% Wilson
+intervals.}
+\label{fig:c-iters}
+\end{figure}
+
+\begin{table}[!htbp]\centering
+\caption{Wins/draws/losses and score [95\% CI] on $9\times9$ against the
+fixed opponent at 1,000 and 5,000 iterations, 50 games per cell.}
+\label{tab:c-iters}
+\input{tables/t3_c_iters.tex}
+\end{table}
+\FloatBarrier
 \subsection{Final Move Selection (RQ4)}
 \label{sec:r-final}
-% [B] K47 -- Bảng IV (W, N, W/N ở gốc) + Bảng V (max-N vs max-W/N).
-\TODO{Tables IV, V.}
+Table~\ref{tab:root} shows the root statistics on the position of the
+assignment, where X must block at cell~8. The correct move attracts 48\%,
+80\% and 95\% of the visits at 100, 1{,}000 and 10{,}000 iterations, while
+its $W/N$ falls from 0.74 to 0.52, towards the value $0.5$ of the drawn
+position: early estimates are optimistic because the opponent's best
+replies have not yet been explored. On a $9\times9$ position with a forced
+block, the correct cell receives only 1--3\% of the visits and is chosen in
+all three runs only at 10{,}000 iterations. Max-$N$ and max-$W/N$ play
+equally well on $9\times9$: no score in Table~\ref{tab:final} differs
+significantly from 0.5. On $3\times3$ the two rules choose different moves
+in 12--31\% of the states, but their error rates differ only at 10--20
+iterations, where max-$W/N$ is slightly better, and nearly coincide from
+50 iterations on; most disagreements are therefore between equally good
+moves.
 
+\begin{table}[!htbp]\centering
+\caption{Root statistics of the best move: visits $N_i$, total reward $W_i$,
+mean $W_i/N_i$, share of all root visits, and the number of seeds (of 3)
+that choose the correct move.}
+\label{tab:root}
+\input{tables/t4_root_stats.tex}
+\end{table}
+
+\begin{table}[!htbp]\centering
+\caption{Final-move rule: (a) max-$N$ against max-$W/N$ on $9\times9$, 100
+games per budget; (b) fraction of $3\times3$ states with a non-optimal move
+for each rule and fraction of states where the two rules differ.}
+\label{tab:final}
+\input{tables/t5_final_move.tex}
+\end{table}
+\FloatBarrier
 \subsection{Rollout Policies (RQ5)}
 \label{sec:r-rollout}
-% [B] K47 -- Bảng VI (cùng iteration, cùng thời gian, rollout/s).
-\TODO{Table VI.}
+At equal iterations the heuristic rollout is stronger
+(Table~\ref{tab:rollout}): it scores 0.69 [0.59, 0.77] at 1{,}000 and 0.63
+[0.53, 0.72] at 3{,}000 iterations against random rollouts, although not
+at 200 iterations, and on $3\times3$ it roughly halves the fraction of
+non-optimal moves at every budget. Its cost reverses the picture at equal
+time: it completes only 600--1{,}100 rollouts per second against
+6{,}300--9{,}000 for random rollouts, and scores 0.05 and 0.10 with 0.5 and
+1 second per move. In our implementation, a better rollout does not
+compensate for nine times fewer rollouts.
 
+\begin{table}[!htbp]\centering
+\caption{Heuristic against random rollouts on $9\times9$ (score of the
+heuristic policy, 100 games per row) with rollout speeds, and fraction of
+$3\times3$ states with a non-optimal move.}
+\label{tab:rollout}
+\input{tables/t6_rollout.tex}
+\end{table}
+\FloatBarrier
 \subsection{UCT Variants (RQ6)}
 \label{sec:r-variants}
-% [A] K46 -- Hình 4 + Bảng VII.
 The tuned constants differ widely: $c^\ast=0.5$ for V1 and V2, $1$ for V3
 and $0.25$ for V4. Notably, V1 prefers $0.5$ to the theoretical
 $\sqrt2$. With tuned constants the four variants are almost
@@ -451,7 +619,7 @@ predicted loss of convergence of~\eqref{eq:v3}. On $9\times9$
 0.29 [0.21, 0.39]: its strong polynomial exploration wastes the budget in
 the deep, wide tree.
 
-\begin{figure}[t]\centering
+\begin{figure}[!htbp]\centering
 \includegraphics[width=\columnwidth]{figures/fig4_variants.pdf}
 \caption{Fraction of non-optimal moves on $3\times3$ for the UCT variants V1--V4,
 each with its tuned constant $c^\ast$; evaluation seeds disjoint from tuning seeds.
@@ -459,7 +627,7 @@ Mean over 3 seeds; error bars show the min--max range.}
 \label{fig:variants}
 \end{figure}
 
-\begin{table}[t]\centering
+\begin{table}[!htbp]\centering
 \caption{UCT variants on $9\times9$ ($k=5$): V2--V4 against V1, each at its $c^\ast$,
 1,000 iterations, 100 games with balanced random openings. Score counts a draw as
 1/2; 95\% Wilson interval in brackets.}
@@ -467,33 +635,118 @@ Mean over 3 seeds; error bars show the min--max range.}
 \input{tables/t7_variants.tex}
 \end{table}
 
-\begin{table}[t]\centering
+\begin{table}[!htbp]\centering
 \caption{Tail of Fig.~\ref{fig:variants}: losing/missed-win moves on the 4,520
 $3\times3$ states, summed over 3 seeds.}
 \label{tab:variants-tail}
 \input{tables/t7b_variants_tail.tex}
 \end{table}
-
+\FloatBarrier
 \subsection{Ablation of UCT-VP (RQ7)}
 \label{sec:r-uctvp}
-% [B] K47 -- Bảng VIII.
-\TODO{Table VIII.}
+Tuning on separate seeds selected $c=0.25$ for all four configurations and
+$\lambda=2$ for the two with a prior; $\tau=88.7$ was set so that 90\% of
+the observed $|\Delta_i|$ map to $H_i\in(0.1,0.9)$. Table~\ref{tab:ablation}
+shows that the prior is effective at small budgets: UCT+P scores 0.66
+[0.56, 0.75] at 300 and 0.61 [0.51, 0.70] at 1{,}000 iterations against
+tuned UCT, while the gain disappears at 3{,}000 iterations. UCT+V scores
+0.48--0.51 and UCT-VP exactly matches UCT+P; indeed, all 300 games of these
+two configurations are identical move by move, and on $3\times3$ UCT+V
+gives exactly the same errors as UCT for every $c$. The variance factor
+thus never changes a decision. This follows from its definition:
+$\rho_i<1$ requires $\sqrt{2\ln\Np/N_i}<1/4$, i.e.\ $N_i>32\ln\Np$
+(about 220 visits when $\Np=1{,}000$), together with an almost constant
+reward, a combination our budgets do not produce. At equal time (1~s per
+move) UCT+P scores 0.59 [0.50, 0.69], just short of significance, while
+UCT+V and UCT-VP score below 0.5 (0.40 and 0.42) because computing
+$\rho_i$ lowers their iteration rate.
+
+\begin{table}[!htbp]\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Ablation of UCT-VP on $9\times9$: score [95\% CI] of each
+configuration against tuned UCT, 100 games per cell; bold intervals exclude
+0.5. Bottom: fraction of $3\times3$ states with a non-optimal move ($c=1.4$).}
+\label{tab:ablation}
+\input{tables/t8_ablation.tex}
+\end{table}
 
 % =====================================================================
+\FloatBarrier
 \section{Discussion}
 \label{sec:discussion}
-% [A+B] K48 (05/12) -- ~0.75 trang
-% A: trả lời RQ1, RQ2, RQ6 + hạn chế (threats to validity).
-% B: trả lời RQ3, RQ4, RQ5, RQ7 + vì sao max-N + rollout heuristic ->
-%    value network (AlphaGo~\cite{silver2016}, AlphaZero~\cite{silver2018}).
-\TODO{Discussion: answer RQ1--RQ7; limitations.}
+\textbf{Classical search (RQ1).} Move ordering decides how much alpha-beta
+saves. With a cheap ordering based on the evaluation itself, the search
+tree at depth~2 is within about 15\% of the minimal tree, and at depth~4
+alpha-beta visits 266 times fewer nodes than minimax. The value of the
+search, however, is bounded by the evaluation function and by the horizon
+effect, which is why we turned to MCTS for strength on $9\times9$.
+
+\textbf{Convergence of MCTS (RQ2, RQ6).} On $3\times3$, UCT with 2{,}000
+iterations makes no mistake in any reachable state, which gives a concrete
+budget to the asymptotic guarantee of~\cite{kocsis2006}. The variants
+confirm which part of the formula carries this guarantee: removing
+$\ln\Np$ (V3) leaves errors that do not decrease from 2{,}000 to 5{,}000
+iterations, while V1 and V4 reach zero. Two observations qualify the
+theory. First, the best constant for V1 is $c=0.5$ rather than the theoretical
+$\sqrt2$ on the $3\times3$ states, and on $9\times9$ $c=0.5$ beats
+$c=1.4$ at 1{,}000 iterations (RQ3). The value $\sqrt2$
+comes from a worst-case bound for i.i.d.\ rewards, whereas tree rewards
+drift as subtrees are refined, and with a few thousand iterations
+exploiting the current best line pays off. Second, constants tuned on
+$3\times3$ need not transfer to $9\times9$: V4 is among the best variants on
+$3\times3$ but clearly the worst on $9\times9$, where its polynomial
+exploration spreads the budget over a branching factor of about 70.
+
+\textbf{Final move and rollouts (RQ4, RQ5).} Max-$N$ is the safer rule,
+because $W/N$ of a rarely visited move is noisy and initially optimistic,
+as Table~\ref{tab:root} shows, but in our games the two rules perform
+alike. Rollouts expose a quality-versus-quantity trade-off: the heuristic
+policy produces better estimates per rollout but costs nine times more, so
+at equal time random rollouts win. This trade-off motivated the move from
+handcrafted rollouts to learned value functions in
+AlphaGo~\cite{silver2016} and AlphaZero~\cite{silver2018}, which avoid
+rollouts altogether.
+
+\textbf{UCT-VP (RQ7).} The ablation separates the two ideas cleanly. The
+prior helps when the budget is small relative to the branching factor,
+which is exactly the setting of point~(v) in
+Section~\ref{sec:bg-bandit}: a cheap heuristic decides which of the
+70--80 moves receive the first visits. This agrees with progressive
+bias~\cite{chaslot2008} and with the PUCT rule used by
+AlphaZero~\cite{rosin2011,silver2017}. As the budget grows the statistics
+take over and the advantage vanishes. The variance factor, in contrast,
+had no effect at all: the UCB1-Tuned bound only becomes smaller than the
+maximal variance after $32\ln\Np$ visits, which few children reach in our
+searches. It could matter with much larger budgets or with a threshold
+scaled to the budget, which we leave for future work.
+
+\textbf{Threats to validity.} Our Python implementation limits budgets to
+a few thousand iterations per move, so conclusions about larger budgets
+are extrapolations. With 50--100 games per configuration, 95\% intervals
+are about $\pm0.1$ wide and smaller effects remain undetected. Each
+experiment ran on one of two machines; results with a fixed number of
+iterations are reproducible from their seeds, but results at equal time
+depend on the machine and its load. Finally, the evaluation function, the
+rollout heuristic and the prior all rely on the same window counts, so
+their quality is tied to that single design.
 
 % =====================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-% [A] K51 (06/12) -- ~0.25 trang: tóm tắt phát hiện chính (có số) +
-% hướng phát triển.
-\TODO{Conclusion.}
+We compared minimax, alpha-beta and MCTS-UCT on $3\times3$ Tic-Tac-Toe and
+on five in a row on $9\times9$. Alpha-beta with evaluation-based ordering
+searched 0.38\% of the minimax tree at depth~4. On $3\times3$, UCT with
+2{,}000 iterations played perfectly from all 4{,}520 non-terminal states,
+and among four exploration terms only the one without $\ln\Np$ kept making
+errors as the budget grew. On $9\times9$, a smaller constant ($c=0.5$)
+outperformed $c=1.4$ at medium budgets, the final-move rule mattered little,
+and a heuristic rollout policy won at equal iterations but lost at equal
+time. Our UCT-VP gained up to 0.66 against tuned UCT at small budgets, all
+of it due to the heuristic prior. Future work includes a faster
+implementation that allows larger budgets, a variance factor with a
+budget-dependent threshold, MCTS-Solver for proven wins and
+losses~\cite{winands2008}, simple-regret exploration at the
+root~\cite{tolpin2012}, and priors or values learned from self-play.
 
 % =====================================================================
 \bibliographystyle{IEEEtran}
