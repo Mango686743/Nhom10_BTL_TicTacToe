@@ -1,0 +1,22 @@
+% Sinh tự động bởi analysis/make_tables_b.py – KHÔNG sửa tay
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+vs.\ UCT & 300 it & 1000 it & 3000 it & 1 s \\
+\midrule
+UCT+V & .48 [.38,.58] & .51 [.41,.61] & .48 [.38,.58] & .40 [.31,.50] \\
+UCT+P & \textbf{.66 [.56,.75]} & \textbf{.61 [.51,.70]} & .53 [.43,.62] & .59 [.50,.69] \\
+UCT-VP & \textbf{.66 [.56,.75]} & \textbf{.61 [.51,.70]} & .53 [.43,.62] & .42 [.33,.52] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{$3\times3$ (H1), $c=1.4$: fraction of states with a non-optimal move} \\
+\midrule
+Config / Iter. & 10 & 20 & 50 & 100 & 200 \\
+\midrule
+UCT & 0.1371 & 0.0788 & 0.0300 & 0.0185 & 0.0095 \\
+UCT+V & 0.1371 & 0.0788 & 0.0300 & 0.0185 & 0.0095 \\
+\bottomrule
+\end{tabular}
