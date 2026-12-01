@@ -293,6 +293,14 @@ return the same value on every position.}
 \label{sec:r-neverlose}
 % [A] K46 -- Bảng II (W/D/L) + Hình 2 (tỷ lệ chọn sai theo iteration).
 \TODO{Table II, Fig. 2.}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig2_never_lose.pdf}
+\caption{Fraction of the 4,520 non-terminal $3\times3$ states in which MCTS-UCT
+($c=\sqrt2$) picks a losing move or any non-optimal move, versus iterations per move.
+Mean over 5 seeds; error bars show the min--max range.}
+\label{fig:neverlose}
+\end{figure}
+
 \begin{table}[t]\centering
 \caption{MCTS-UCT ($c=\sqrt2$) on $3\times3$. Columns 2--3: wins/draws/losses
 of MCTS in 100 games per opponent, alternating the first player. Losing
@@ -321,6 +329,28 @@ losing move from a non-losing position; mean [min--max] over 5 seeds.}
 \label{sec:r-variants}
 % [A] K46 -- Hình 4 + Bảng VII.
 \TODO{Fig. 4, Table VII.}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig4_variants.pdf}
+\caption{Fraction of non-optimal moves on $3\times3$ for the UCT variants V1--V4,
+each with its tuned constant $c^\ast$; evaluation seeds disjoint from tuning seeds.
+Mean over 3 seeds; error bars show the min--max range.}
+\label{fig:variants}
+\end{figure}
+
+\begin{table}[t]\centering
+\caption{UCT variants on $9\times9$ ($k=5$): V2--V4 against V1, each at its $c^\ast$,
+1,000 iterations, 100 games with balanced random openings. Score counts a draw as
+1/2; 95\% Wilson interval in brackets.}
+\label{tab:variants}
+\input{tables/t7_variants.tex}
+\end{table}
+
+\begin{table}[t]\centering
+\caption{Tail of Fig.~\ref{fig:variants}: losing/missed-win moves on the 4,520
+$3\times3$ states, summed over 3 seeds.}
+\label{tab:variants-tail}
+\input{tables/t7b_variants_tail.tex}
+\end{table}
 
 \subsection{Ablation of UCT-VP (RQ7)}
 \label{sec:r-uctvp}
