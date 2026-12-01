@@ -1,9 +1,27 @@
-\begin{tabular}{rcc}
+% Sinh tự động bởi analysis/make_tables_b.py – KHÔNG sửa tay
+\footnotesize
+\begin{tabular}{lrc}
 \toprule
-Iterations & W/D/L & Score \\
+\multicolumn{3}{l}{(a) $9\times9$: max-$N$ vs.\ max-$W/N$ (score of max-$N$)} \\
+\midrule
+Iterations & W/D/L & Score [95\% CI] \\
 \midrule
 100 & 44/0/56 & 0.44 [0.35, 0.54] \\
 300 & 53/0/47 & 0.53 [0.43, 0.62] \\
-1,000 & 54/0/46 & 0.54 [0.44, 0.63] \\
+1000 & 54/0/46 & 0.54 [0.44, 0.63] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{lrrr}
+\toprule
+\multicolumn{4}{l}{(b) $3\times3$: fraction of states with a non-optimal move} \\
+\midrule
+Iterations & max-$N$ & max-$W/N$ & Rules differ \\
+\midrule
+10 & 0.1371 & 0.1073 & 31.2\% \\
+20 & 0.0788 & 0.0686 & 20.4\% \\
+50 & 0.0300 & 0.0289 & 13.5\% \\
+100 & 0.0185 & 0.0177 & 12.4\% \\
+200 & 0.0095 & 0.0096 & 12.5\% \\
 \bottomrule
 \end{tabular}

@@ -1,12 +1,17 @@
-\begin{tabular}{rrrrrrr}
+% Sinh tự động bởi analysis/make_tables_b.py – KHÔNG sửa tay
+\footnotesize
+\begin{tabular}{rrrrrc}
 \toprule
- & \multicolumn{2}{c}{100 it.} & \multicolumn{2}{c}{1,000 it.} & \multicolumn{2}{c}{10,000 it.} \\
-Move & $N$ & $W/N$ & $N$ & $W/N$ & $N$ & $W/N$ \\
+Iter. & $N_i$ & $W_i$ & $W_i/N_i$ & \% of $N$ & Correct \\
 \midrule
-2 & 11 & 0.227 & 41 & 0.159 & 98 & 0.128 \\
-3 & 12 & 0.292 & 51 & 0.216 & 118 & 0.165 \\
-5 & 12 & 0.333 & 54 & 0.231 & 124 & 0.173 \\
-7 & 17 & 0.412 & 59 & 0.254 & 125 & 0.176 \\
-8 & 48 & 0.740 & 795 & 0.609 & 9535 & 0.518 \\
+\multicolumn{6}{l}{\emph{$3\times3$, correct move: cell 8}} \\
+100 & 48 & 35.5 & 0.740 & 48.0\% & 3/3 \\
+1000 & 795 & 484.5 & 0.609 & 79.5\% & 3/3 \\
+10000 & 9535 & 4935.0 & 0.518 & 95.3\% & 3/3 \\
+\midrule
+\multicolumn{6}{l}{\emph{$9\times9$, correct move: cell 40}} \\
+100 & 1 & 0.0 & 0.000 & 1.0\% & 0/3 \\
+1000 & 19 & 8.0 & 0.421 & 1.9\% & 0/3 \\
+10000 & 325 & 123.5 & 0.380 & 3.2\% & 3/3 \\
 \bottomrule
 \end{tabular}
