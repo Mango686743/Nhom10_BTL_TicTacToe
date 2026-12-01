@@ -1,0 +1,5 @@
+exp_id,game_id,seed,m,n,k,agent_a,config_a,agent_b,config_b,a_is_x,result_a,num_moves,time_a,time_b,nodes_a,nodes_b
+e5,0,50008,9,9,5,mcts,c=1.4;iters=1000;rollout=heuristic;final=maxN,mcts,c=1.4;iters=1000;rollout=random;final=maxN,True,win,29,19.265735,1.760385,14000,13000
+e5,1,50009,9,9,5,mcts,c=1.4;iters=1000;rollout=heuristic;final=maxN,mcts,c=1.4;iters=1000;rollout=random;final=maxN,False,win,30,13.730953,1.868417,14000,14000
+e5,2,50010,9,9,5,mcts,c=1.4;iters=1000;rollout=heuristic;final=maxN,mcts,c=1.4;iters=1000;rollout=random;final=maxN,True,win,21,13.121801,1.440222,10000,9000
+e5,3,50011,9,9,5,mcts,c=1.4;iters=1000;rollout=heuristic;final=maxN,mcts,c=1.4;iters=1000;rollout=random;final=maxN,False,win,26,16.118004,1.93261,12000,12000

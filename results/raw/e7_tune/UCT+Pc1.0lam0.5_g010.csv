@@ -1,0 +1,11 @@
+exp_id,game_id,seed,m,n,k,agent_a,config_a,agent_b,config_b,a_is_x,result_a,num_moves,time_a,time_b,nodes_a,nodes_b
+e7_tune,0,72010,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,True,loss,30,3.103233,2.704765,14000,14000
+e7_tune,1,72011,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,False,win,18,2.591807,2.397289,8000,8000
+e7_tune,2,72012,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,True,win,19,2.022886,1.614351,9000,8000
+e7_tune,3,72013,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,False,win,10,0.838982,0.784289,4000,4000
+e7_tune,4,72014,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,True,win,21,2.058592,1.695949,10000,9000
+e7_tune,5,72015,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,False,win,20,1.8863,1.792511,9000,9000
+e7_tune,6,72016,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,True,loss,18,1.778946,1.559637,8000,8000
+e7_tune,7,72017,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,False,loss,13,1.076492,1.166945,5000,6000
+e7_tune,8,72018,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,True,loss,20,2.165015,1.818282,9000,9000
+e7_tune,9,72019,9,9,5,mcts-vp,UCT+P;c=1.0;var=0;lam=0.5;tau=88.75;iters=1000,mcts,mcts;c=1.4;iters=1000;rollout=random;final=maxN,False,loss,17,1.94302,2.032652,7000,8000

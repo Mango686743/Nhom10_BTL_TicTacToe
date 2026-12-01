@@ -1,0 +1,59 @@
+{
+  "exp_id": "e3",
+  "board": [
+    9,
+    9,
+    5
+  ],
+  "c_values": [
+    0.5,
+    1.0,
+    1.4,
+    2.0
+  ],
+  "iterations": [
+    100,
+    200,
+    500,
+    1000,
+    2000,
+    5000
+  ],
+  "games": 50,
+  "seed0": 30000,
+  "random_open": true,
+  "opponent": {
+    "type": "mcts",
+    "c": 1.4,
+    "iterations": 1000
+  },
+  "pilot": {
+    "c": 1.4,
+    "iterations": [
+      100,
+      5000
+    ],
+    "games": 10,
+    "ceiling": 0.9,
+    "floor": 0.1
+  },
+  "workers": null,
+  "_note_opponent": "A đã chốt đối thủ MCTS tham chiếu ở pilot K20 (docs/decisions.md): sửa c/iterations cho KHỚP quyết định đó",
+  "board3": {
+    "iterations": [
+      10,
+      20,
+      50,
+      100,
+      200,
+      500
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "tau": 88.74832459611663,
+  "configs": {
+    "UCT": {
+      "c": 0.25,
+      "use_variance": false,
+      "lam": 0.0
+    },
+    "UCT+V": {
+      "c": 0.25,
+      "use_variance": true,
+      "lam": 0.0
+    },
+    "UCT+P": {
+      "c": 0.25,
+      "use_variance": false,
+      "lam": 2.0
+    },
+    "UCT-VP": {
+      "c": 0.25,
+      "use_variance": true,
+      "lam": 2.0
+    }
+  }
+}

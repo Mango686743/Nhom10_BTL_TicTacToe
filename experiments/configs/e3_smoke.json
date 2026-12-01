@@ -1,0 +1,43 @@
+{
+  "exp_id": "e3smoke",
+  "board": [
+    9,
+    9,
+    5
+  ],
+  "c_values": [
+    0.5,
+    1.4
+  ],
+  "iterations": [
+    100,
+    200
+  ],
+  "games": 2,
+  "seed0": 30000,
+  "random_open": true,
+  "opponent": {
+    "type": "mcts",
+    "c": 1.4,
+    "iterations": 200
+  },
+  "pilot": {
+    "c": 1.4,
+    "iterations": [
+      100,
+      200
+    ],
+    "games": 2,
+    "ceiling": 0.9,
+    "floor": 0.1
+  },
+  "workers": 2,
+  "board3": {
+    "iterations": [
+      10
+    ],
+    "seeds": [
+      0
+    ]
+  }
+}
