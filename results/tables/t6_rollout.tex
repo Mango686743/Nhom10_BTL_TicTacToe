@@ -1,11 +1,28 @@
-\begin{tabular}{lccc}
+% Sinh tự động bởi analysis/make_tables_b.py – KHÔNG sửa tay
+\footnotesize
+\begin{tabular}{lcrr}
 \toprule
-Budget & W/D/L & Score & Rollouts/s (H/R) \\
+Budget & Score of heuristic [95\% CI] & \multicolumn{2}{c}{Rollouts/s} \\
+\cmidrule(lr){3-4}
+ & & Heur. & Random \\
 \midrule
-200 it & 45/0/55 & 0.45 [0.36, 0.55] & 776/8,271 \\
-1,000 it & 69/0/31 & 0.69 [0.59, 0.77] & 672/6,321 \\
-3,000 it & 63/0/37 & 0.63 [0.53, 0.72] & 634/6,306 \\
-0.5 s & 5/0/95 & 0.05 [0.02, 0.11] & 986/8,599 \\
-1.0 s & 10/0/90 & 0.10 [0.06, 0.17] & 1,093/8,947 \\
+\multicolumn{4}{l}{\emph{Same iterations}} \\
+200 it & 0.45 [0.36{,} 0.55] & 776 & 8{,}271 \\
+1000 it & 0.69 [0.59{,} 0.77] & 672 & 6{,}321 \\
+3000 it & 0.63 [0.53{,} 0.72] & 634 & 6{,}306 \\
+\multicolumn{4}{l}{\emph{Same time per move}} \\
+0.5 s & 0.05 [0.02{,} 0.11] & 986 & 8{,}599 \\
+1 s & 0.10 [0.06{,} 0.17] & 1{,}093 & 8{,}947 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{$3\times3$: fraction of states with a non-optimal move} \\
+\midrule
+Rollout / Iter. & 10 & 20 & 50 & 100 & 200 \\
+\midrule
+Random & 0.1371 & 0.0788 & 0.0300 & 0.0185 & 0.0095 \\
+Heuristic & 0.0790 & 0.0295 & 0.0108 & 0.0066 & 0.0043 \\
 \bottomrule
 \end{tabular}

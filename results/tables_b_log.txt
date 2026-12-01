@@ -1,0 +1,58 @@
+
+=== Bảng III (E3): W/D/L theo c, 9x9 ===
+      c | 1000 it: W/D/L   điểm [CI 95%]       | 5000 it: W/D/L   điểm [CI 95%]       
+    0.5 |    41/0/9  0.82 [0.69, 0.90]     |    46/0/4  0.92 [0.81, 0.97]     
+    1.0 |   26/0/24  0.52 [0.39, 0.65]     |    45/0/5  0.90 [0.79, 0.96]     
+    1.4 |   23/0/27  0.46 [0.33, 0.60]     |    46/0/4  0.92 [0.81, 0.97]     
+    2.0 |   28/0/22  0.56 [0.42, 0.69]     |    48/0/2  0.96 [0.87, 0.99]     
+  -> /home/hawkie/BTL_TTNT_TICTACTOE/results/tables/t3_c_iters.tex
+
+=== Bảng IV (E0): nước đúng ở gốc – N, W, W/N (seed 0) và số seed chọn đúng ===
+  thế cờ         iter       N        W    W/N  tỷ lệ N  chọn đúng
+  de_3x3          100      48     35.5  0.740    48.0%        3/3
+  de_3x3         1000     795    484.5  0.609    79.5%        3/3
+  de_3x3        10000    9535   4935.0  0.518    95.3%        3/3
+  block_9x9       100       1      0.0  0.000     1.0%        0/3
+  block_9x9      1000      19      8.0  0.421     1.9%        0/3
+  block_9x9     10000     325    123.5  0.380     3.2%        3/3
+  -> /home/hawkie/BTL_TTNT_TICTACTOE/results/tables/t4_root_stats.tex
+
+=== Bảng V (E4): max-N vs max-W/N ===
+  (a) 9x9, max-N (A) đấu trực tiếp max-W/N (B):
+       100 it:   44/0/56  0.44 [0.35, 0.54]
+       300 it:   53/0/47  0.53 [0.43, 0.62]
+      1000 it:   54/0/46  0.54 [0.44, 0.63]
+  (b) 3x3, tỷ lệ trạng thái chọn sai (c=1.4), hai quy tắc chọn trên CÙNG cây:
+      iter    max-N  max-W/N  khác nhau
+        10   0.1371   0.1073      31.2%
+        20   0.0788   0.0686      20.4%
+        50   0.0300   0.0289      13.5%
+       100   0.0185   0.0177      12.4%
+       200   0.0095   0.0096      12.5%
+  -> /home/hawkie/BTL_TTNT_TICTACTOE/results/tables/t5_final_move.tex
+
+=== Bảng VI (E5): rollout heuristic (A) vs ngẫu nhiên (B) ===
+     ngân sách     W/D/L  điểm heuristic [CI]    rollout/s H rollout/s R
+        200 it   45/0/55  0.45 [0.36, 0.55]              776       8,271
+       1000 it   69/0/31  0.69 [0.59, 0.77]              672       6,321
+       3000 it   63/0/37  0.63 [0.53, 0.72]              634       6,306
+         0.5 s    5/0/95  0.05 [0.02, 0.11]              986       8,599
+           1 s   10/0/90  0.10 [0.06, 0.17]            1,093       8,947
+  3x3, tỷ lệ chọn sai:       10       20       50      100      200
+                random:   0.1371   0.0788   0.0300   0.0185   0.0095
+             heuristic:   0.0790   0.0295   0.0108   0.0066   0.0043
+  -> /home/hawkie/BTL_TTNT_TICTACTOE/results/tables/t6_rollout.tex
+
+=== Bảng VIII (E7): ablation, mỗi cấu hình đấu UCT đã tinh chỉnh (in đậm = CI 95% nằm trọn trên 0.5) ===
+  Tham số đã tinh chỉnh: τ = 88.75; UCT: c=0.25, λ=0.0; UCT+V: c=0.25, λ=0.0; UCT+P: c=0.25, λ=2.0; UCT-VP: c=0.25, λ=2.0
+  cấu hình             300 it            1000 it            3000 it                1 s
+  UCT+V       .48 [.38,.58]      .51 [.41,.61]      .48 [.38,.58]      .40 [.31,.50]  
+  UCT+P       .66 [.56,.75] *    .61 [.51,.70] *    .53 [.43,.62]      .59 [.50,.69]  
+  UCT-VP      .66 [.56,.75] *    .61 [.51,.70] *    .53 [.43,.62]      .42 [.33,.52]  
+  (* = có ý nghĩa: cả khoảng tin cậy 95% > 0.5)
+  3x3 (H1), c = 1.4, tỷ lệ chọn sai:      10       20       50      100      200
+                     UCT c=1.4:  0.1371   0.0788   0.0300   0.0185   0.0095
+                   UCT+V c=1.4:  0.1371   0.0788   0.0300   0.0185   0.0095
+  -> /home/hawkie/BTL_TTNT_TICTACTOE/results/tables/t8_ablation.tex
+
+Chép bảng vào báo cáo:  mkdir -p report/tables && cp results/tables/t*.tex report/tables/
