@@ -220,11 +220,43 @@ Section~\ref{sec:m-uctvp}.
 
 \subsection{Alpha-Beta with a Window-Based Evaluation}
 \label{sec:m-ab}
-% [A] K44 (03/12) -- ~0.3 trang
+% [A] K43 (03/12) -- ~0.3 trang
 % Cửa sổ k ô; điểm 10^{j-1}; cửa sổ chết; điểm thắng WIN - ply;
 % nước ứng viên bán kính 1; thứ tự theo move_delta; đào sâu lặp;
 % cách đếm nút.
-\TODO{Methods: alpha-beta and evaluation.}
+\textbf{Evaluation.} A \emph{window} is a run of $k$ consecutive cells in
+one of the four directions (horizontal, vertical and the two diagonals);
+the $3\times3$ board has 8 windows and the $9\times9$ board with $k=5$ has
+140. A window containing stones of both players is \emph{dead}, since
+neither player can complete it, and scores~0. A window holding $j\ge1$
+stones of only one player scores $10^{\,j-1}$ for X and $-10^{\,j-1}$
+for O, and an empty window scores~0. The evaluation is the sum over all
+windows,
+\begin{equation}
+  \Eval(s)=\sum_{w}\sigma_w\,10^{\,j_w-1},
+  \label{eq:eval}
+\end{equation}
+where $\sigma_w\in\{+1,-1,0\}$ marks whether window $w$ is live for X,
+live for O or dead/empty, and $j_w$ is its number of stones. The factor
+of ten makes one window with $j$ stones outweigh up to nine windows with
+$j-1$ stones, so stronger threats dominate. Terminal states are scored
+$\pm(\mathit{WIN}-\mathit{ply})$ with $\mathit{WIN}=10^6$, where
+$\mathit{ply}$ is the distance from the root; this exceeds any
+non-terminal evaluation ($140\cdot10^{3}<10^{6}$) and makes the search
+prefer faster wins and slower losses.
+
+\textbf{Search.} On $9\times9$ only empty cells within Chebyshev distance~1
+of an existing stone are generated as moves. Three move orderings are
+compared: \emph{natural} (increasing cell index); \emph{heuristic}, used on
+$3\times3$, which tries cells lying on more lines first (centre, then
+corners, then edges); and \emph{eval}, used on $9\times9$, which sorts moves
+by the change in \eqref{eq:eval} caused by the move, computed incrementally
+from the at most $4k$ windows through the played cell. At the root, ties
+between equally good moves are broken uniformly at random. Under a time
+limit, iterative deepening is used: each iteration searches the previous
+best move first, and the move of the last completed depth is played. We
+count one node per call of the recursive search function, including the
+root, so Minimax and alpha-beta are compared on the same scale.
 
 \subsection{MCTS-UCT}
 \label{sec:m-mcts}
@@ -240,8 +272,25 @@ Section~\ref{sec:m-uctvp}.
 
 \subsection{UCT Variants}
 \label{sec:m-variants}
-% [A] K44 -- ~0.15 trang: bảng V1--V4 + dự đoán lý thuyết.
-\TODO{Methods: UCT variants V1--V4.}
+% [A] K43 -- ~0.15 trang: bảng V1--V4 + dự đoán lý thuyết.
+To test which parts of \eqref{eq:ucb1} matter in practice, we keep the
+exploitation term $Q_i=W_i/N_i$ and replace only the exploration term:
+\begin{align}
+  \text{V1 (UCT):}\quad & Q_i + c\sqrt{\ln \Np / N_i}, \label{eq:v1}\\
+  \text{V2 (no root):}\quad & Q_i + c\,\ln \Np / N_i, \label{eq:v2}\\
+  \text{V3 (no log):}\quad & Q_i + c/\sqrt{N_i}, \label{eq:v3}\\
+  \text{V4 (polynomial):}\quad & Q_i + c\sqrt{\Np}/(1+N_i). \label{eq:v4}
+\end{align}
+In all variants an unvisited child scores $+\infty$.
+The bonus of V2 decays as $1/N_i$ instead of $1/\sqrt{N_i}$, so a move
+that wins its first few playouts is exploited early and noise can lock the
+search onto it. V3 drops $\Np$ altogether: the bonus of a neglected child
+no longer grows, so it may never be revisited and convergence to the
+minimax move is no longer guaranteed. V4 lets the bonus grow as
+$\sqrt{\Np}$ rather than $\sqrt{\ln\Np}$; this strong exploration suits
+the root, where only the final choice matters~\cite{bubeck2009}, but wastes
+samples deeper in the tree. Because the four bonuses differ in magnitude,
+$c$ is tuned separately for each variant (Section~\ref{sec:setup}).
 
 \subsection{Proposed Method: UCT-VP}
 \label{sec:m-uctvp}
@@ -252,12 +301,53 @@ Section~\ref{sec:m-uctvp}.
 % =====================================================================
 \section{Experimental Setup}
 \label{sec:setup}
-% [A] K46 (04/12) -- ~0.5 trang
-% Phần cứng/phần mềm + tốc độ đo được; đối thủ cố định (Alpha-Beta d=2,
-% eval ordering, radius 1); khai cuộc ngẫu nhiên cân bằng; đổi lượt;
-% >= 50 ván/cấu hình; seed; độ đo; khoảng tin cậy Wilson 95%; quy trình
-% tinh chỉnh với bộ seed riêng; nhãn phiên bản mã nguồn.
-\TODO{Experimental setup.}
+\textbf{Platform.} All code is written in Python~3.11 without third-party
+search libraries\footnote{Source code and raw data: https://github.com/Mango686743/Nhom10_BTL_TicTacToe.git.}.
+Experiments E1, E2 and E6 were run on machine~A
+(AMD Ryzen AI 7 H 350 w/ Radeon 860M (2.00 GHz), 16 logical cores) and E0, E3--E5 and E7 on
+machine~B (I7-13650HX); each experiment ran on one machine only,
+and its raw CSV files are stored separately. Independent runs were executed
+as parallel single-threaded processes. On machine~A, MCTS with random
+rollouts performs about 85{,}000 iterations/s on $3\times3$ and 11{,}000
+on $9\times9$.
+
+\textbf{Default MCTS.} Unless stated otherwise, MCTS uses
+UCT~\eqref{eq:v1}, uniformly random rollouts, rewards $1/0.5/0$ and the
+max-$N$ final move; ties are broken at random with a seeded generator.
+
+\textbf{Exhaustive evaluation on $3\times3$.} We enumerate the 4{,}520
+non-terminal states reachable from the empty board (2{,}423 with X to move,
+2{,}097 with O) and compute every state and move value with a memoised
+minimax solver. MCTS is run once from each state; a choice is a
+\emph{losing move} if the state is not lost but the move loses, a
+\emph{missed win} if the state is won but the move only draws, and
+\emph{non-optimal} in either case.
+
+\textbf{Games.} Each pairing alternates the first player. On $9\times9$,
+every pair of games starts from the same random opening of two stones in
+the central $3\times3$ area, with colours swapped, which removes the
+first-move advantage and diversifies the games. E3 plays 50 games per
+configuration and E2a and E4--E7 100. Strength is reported as the score
+$(W+D/2)/n$ with a 95\% Wilson interval; a difference is called
+significant only if the interval excludes $0.5$. In a pilot on
+$9\times9$, MCTS with up to 5{,}000 iterations lost every game to
+alpha-beta of depth~1 or~2, so the fixed opponent in E3 is MCTS itself
+($c=1.4$, 1{,}000 iterations), which avoids this floor effect.
+
+\textbf{Search positions.} E1 uses 30 random $9\times9$ middle-game
+positions (6--12 random moves next to existing stones). For E7 we built 20
+$9\times9$ tactical positions with exactly one correct move (7 immediate
+wins, 7 forced blocks, 6 moves creating two winning threats), taken from
+MCTS self-play and verified by a depth-4 alpha-beta search.
+
+\textbf{Tuning.} Constants are tuned on separate seeds and then evaluated
+on fresh ones, as with training and test sets. For E6, $c$ is chosen per
+variant from $\{0.05,0.1,0.25,0.5,1,2,4\}$ by the mean non-optimal rate on
+the $3\times3$ states at 100 and 300 iterations (seeds 1000--1002);
+evaluation uses seeds 2000--2002. For E7, $c\in\{0.25,0.5,1,1.4,2\}$
+and $\lambda\in\{0.5,1,2\}$ are tuned with 40 games per setting at
+1{,}000 iterations against the reference MCTS, and the evaluation games use
+a disjoint range of seeds.
 
 % =====================================================================
 \section{Results}
@@ -278,7 +368,17 @@ Section~\ref{sec:m-uctvp}.
 \subsection{Search Efficiency (RQ1)}
 \label{sec:r-nodes}
 % [A] K46 -- Bảng I: số nút Minimax vs Alpha-Beta (3x3; 9x9 độ sâu 1-4).
-\TODO{Table I + discussion.}
+Table~\ref{tab:nodes} confirms that alpha-beta returns the minimax value on
+every position while visiting far fewer nodes. On the empty $3\times3$
+board it needs 3.3\% of the 549{,}946 minimax nodes in natural order and
+1.3\% with the heuristic order. On $9\times9$ there is nothing to prune at
+depth~1, but the saving grows quickly with depth: at depth~4,
+evaluation-based ordering visits 0.38\% of the minimax nodes, 23 times
+fewer than natural order. At depth~2 its 87 nodes are close to the
+$3b\approx76$ nodes of the minimal alpha-beta tree for the mean branching
+factor $b\approx25$, showing that the ordering is nearly perfect, as
+predicted by the analysis of Knuth and Moore~\cite{knuth1975}.
+
 \begin{table}[t]\centering
 \caption{Nodes visited. $3\times3$: empty board, full depth. $9\times9$: mean over
 30 random midgame positions, depth $d$, candidate moves within radius~1.
@@ -292,7 +392,17 @@ return the same value on every position.}
 \subsection{Never Losing on $3\times3$ (RQ2)}
 \label{sec:r-neverlose}
 % [A] K46 -- Bảng II (W/D/L) + Hình 2 (tỷ lệ chọn sai theo iteration).
-\TODO{Table II, Fig. 2.}
+MCTS never beats the perfect player (Table~\ref{tab:neverlose}), as
+expected for a drawn game, but its losses fall from 20 to 13, 1 and 0 as
+the budget grows from 100 to 2{,}000 iterations, while it wins 90--99 of
+100 games against the random player. The exhaustive test explains why
+(Fig.~\ref{fig:neverlose}): with 100 iterations MCTS still picks a losing
+move in about 54 of the 4{,}520 states, but from 2{,}000 iterations it
+picks neither a losing move nor a missed win in any state on any of the
+five seeds. Within this budget UCT therefore plays $3\times3$ perfectly
+from every reachable position, in line with its convergence
+guarantee~\cite{kocsis2006}.
+
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/fig2_never_lose.pdf}
 \caption{Fraction of the 4,520 non-terminal $3\times3$ states in which MCTS-UCT
@@ -328,7 +438,19 @@ losing move from a non-losing position; mean [min--max] over 5 seeds.}
 \subsection{UCT Variants (RQ6)}
 \label{sec:r-variants}
 % [A] K46 -- Hình 4 + Bảng VII.
-\TODO{Fig. 4, Table VII.}
+The tuned constants differ widely: $c^\ast=0.5$ for V1 and V2, $1$ for V3
+and $0.25$ for V4. Notably, V1 prefers $0.5$ to the theoretical
+$\sqrt2$. With tuned constants the four variants are almost
+indistinguishable on $3\times3$ up to 500 iterations
+(Fig.~\ref{fig:variants}); the difference lies in the tail
+(Table~\ref{tab:variants-tail}). At 5{,}000 iterations V1 and V4 make no
+error on any seed, whereas V3 still makes five (one losing move), the
+same number as at 2{,}000 iterations, which is consistent with the
+predicted loss of convergence of~\eqref{eq:v3}. On $9\times9$
+(Table~\ref{tab:variants}) only V4 differs significantly from V1, scoring
+0.29 [0.21, 0.39]: its strong polynomial exploration wastes the budget in
+the deep, wide tree.
+
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/fig4_variants.pdf}
 \caption{Fraction of non-optimal moves on $3\times3$ for the UCT variants V1--V4,
