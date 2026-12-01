@@ -19,3 +19,20 @@ def test_bang_1_bao_loi_khi_gia_tri_lech(tmp_path):
     (tmp_path / "e1_nodes.csv").write_text(dong, encoding="utf-8")
     with pytest.raises(ValueError):
         make_tables.bang_1(tmp_path, tmp_path)
+
+
+
+
+def test_cau_hinh_doc_chuoi_cua_B():
+    assert make_tables.cau_hinh("c=0.5;iters=100;rollout=random") == \
+        {"c": "0.5", "iters": "100", "rollout": "random"}
+
+
+def test_wdl_dem_dung():
+    rows = [{"result_a": k} for k in ["win", "win", "draw", "loss"]]
+    assert make_tables.wdl(rows) == (2, 1, 1)
+
+
+def test_diem_ci_hoa_tinh_nua_diem():
+    # 2 thắng + 1 hòa + 2 thua -> điểm (2 + 0.5) / 5 = 0.50
+    assert make_tables.diem_ci(2, 1, 2).startswith("0.50 [")

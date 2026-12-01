@@ -255,8 +255,55 @@ def fig3b():
     plot_error_lines(data, "fig3b_c_3x3", order=list(data))
 
 
+# ======================================================================
+#  Hình 2 và Hình 4 – dữ liệu của A (K40): cột n_lose, n_miss, n_states, iterations, seed
+# ======================================================================
+RAW_A = ROOT / "results/raw_A"
+
+
+def load_lose_miss(paths, ten_duong):
+    """Đọc các CSV dạng E2b/E6 của A. ten_duong(row, kieu) trả về tên đường cho một dòng,
+    kieu là "lose" (chỉ nước làm thua) hoặc "wrong" (thua + lỡ thắng); trả về None để bỏ qua.
+    Kết quả: {tên đường: {iteration: [tỷ lệ của từng seed]}} -- đúng dạng plot_error_lines cần."""
+    data = defaultdict(lambda: defaultdict(list))
+    for path in paths:
+        with open(path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                n = int(r["n_states"])
+                it = int(r["iterations"])
+                for kieu, so_sai in (("lose", int(r["n_lose"])),
+                                     ("wrong", int(r["n_lose"]) + int(r["n_miss"]))):
+                    ten = ten_duong(r, kieu)
+                    if ten is not None:
+                        data[ten][it].append(so_sai / n)
+    return data
+
+
+def fig2_A():
+    print("\n=== Hình 2 (E2b): tỷ lệ trạng thái 3x3 chọn nước thua / nước không tối ưu ===")
+    paths = sorted(RAW_A.glob("e2b_summary*.csv"))
+    if not paths:
+        print(f"  BỎ QUA: không thấy {RAW_A}/e2b_summary*.csv")
+        return
+    nhan = {"wrong": "non-optimal move", "lose": "losing move"}
+    data = load_lose_miss(paths, lambda r, kieu: nhan[kieu])
+    plot_error_lines(data, "fig2_never_lose", order=["non-optimal move", "losing move"])
+
+
+def fig4():
+    print("\n=== Hình 4 (E6): tỷ lệ chọn sai trên 3x3 của V1-V4, mỗi biến thể dùng c* ===")
+    paths = sorted(RAW_A.glob("e6_curve_V*.csv"))
+    if not paths:
+        print(f"  BỎ QUA: không thấy {RAW_A}/e6_curve_V*.csv")
+        return
+    data = load_lose_miss(paths, lambda r, kieu:
+                          f"{r['variant']} ($c^*={float(r['c']):g}$)" if kieu == "wrong" else None)
+    plot_error_lines(data, "fig4_variants", order=sorted(data))
+
+
 if __name__ == "__main__":
-    fig2()
+    fig2_A()
     fig3()
     fig3b()
+    fig4()
     print("\nChép hình vào báo cáo:  cp results/figures/*.pdf report/figures/")
