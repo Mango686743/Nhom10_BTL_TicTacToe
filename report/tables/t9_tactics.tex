@@ -1,0 +1,27 @@
+% Sinh tự động bởi analysis/make_tables_b.py – KHÔNG sửa tay
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{4}{c}{2{,}000 iterations} & 500 it. \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}
+Agent & Win-1 & Block-1 & Win-3 & All & All \\
+\midrule
+Alpha-beta, $d=2$ & 100 & 100 & 83 & 95 & -- \\
+Alpha-beta, $d=3$ & 100 & 100 & 100 & 100 & -- \\
+\midrule
+UCT & 100 & 66 & 63 & 77 & 53 \\
+UCT+P & 100 & 66 & 87 & 84 & 58 \\
+UCT + tactical check & 100 & 100 & 70 & 91 & 86 \\
+UCT+P + tactical check & 100 & 100 & 100 & 100 & 98 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{lrrc}
+\toprule
+MCTS vs.\ alpha-beta ($d=3$) & Iter. & W/D/L & Score [95\% CI] \\
+\midrule
+UCT+P & 10{,}000 & 4/1/15 & 0.23 [0.10, 0.44] \\
+UCT+P + tactical check & 2{,}000 & 1/0/19 & 0.05 [0.01, 0.24] \\
+UCT+P + tactical check & 10{,}000 & 13/3/4 & 0.72 [0.51, 0.87] \\
+\bottomrule
+\end{tabular}

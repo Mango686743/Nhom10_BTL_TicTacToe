@@ -1,0 +1,10 @@
+{
+  "exp_id": "e8",
+  "positions_file": "positions/tactics_9x9.json",
+  "positions": {"iterations": [500, 2000], "seeds": [0, 1, 2, 3, 4], "ab_depths": [2, 3]},
+  "h2h": {"games": 20, "chunk": 2, "seed0": 80000,
+          "cells": [["tactics+UCT+P", 2000], ["tactics+UCT+P", 10000], ["UCT+P", 10000]],
+          "ab_depth": 3},
+  "board5": {"board": [5, 5, 5], "c": 1.4, "strong": 5000, "weak": 500, "games": 20, "chunk": 2, "seed0": 85000},
+  "workers": null
+}

@@ -1,0 +1,3 @@
+exp_id,game_id,seed,m,n,k,agent_a,config_a,agent_b,config_b,a_is_x,result_a,num_moves,time_a,time_b,nodes_a,nodes_b
+e8,0,80014,9,9,5,mcts-tactical,tactics+UCT+P;c=0.25;lam=2.0;tau=88.75;iters=2000,"AlphaBeta(d=3,eval)",alphabeta;depth=3;ordering=eval;radius=1,True,loss,10,2.576097,0.478558,8000,4120
+e8,1,80015,9,9,5,mcts-tactical,tactics+UCT+P;c=0.25;lam=2.0;tau=88.75;iters=2000,"AlphaBeta(d=3,eval)",alphabeta;depth=3;ordering=eval;radius=1,False,loss,9,1.562488,0.180786,6000,1331

@@ -1,0 +1,101 @@
+config,iters,seed,id,category,chosen,answer,correct,time
+Alpha-Beta d=2,,0,T01,win1,29,29,1,0.0118
+Alpha-Beta d=2,,0,T02,win1,32,32,1,0.0093
+Alpha-Beta d=2,,0,T03,win1,48,48,1,0.0123
+Alpha-Beta d=2,,0,T04,win1,8,8,1,0.0135
+Alpha-Beta d=2,,0,T05,win1,10,10,1,0.0109
+Alpha-Beta d=2,,0,T06,win1,8,8,1,0.0116
+Alpha-Beta d=2,,0,T07,win1,59,59,1,0.0128
+Alpha-Beta d=2,,0,T08,block1,51,51,1,0.0084
+Alpha-Beta d=2,,0,T09,block1,66,66,1,0.0117
+Alpha-Beta d=2,,0,T10,block1,39,39,1,0.0116
+Alpha-Beta d=2,,0,T11,block1,41,41,1,0.0123
+Alpha-Beta d=2,,0,T12,block1,51,51,1,0.0136
+Alpha-Beta d=2,,0,T13,block1,55,55,1,0.0098
+Alpha-Beta d=2,,0,T14,block1,22,22,1,0.0096
+Alpha-Beta d=2,,0,T15,win3,51,51,1,0.0069
+Alpha-Beta d=2,,0,T16,win3,59,37,0,0.0158
+Alpha-Beta d=2,,0,T17,win3,42,42,1,0.0141
+Alpha-Beta d=2,,0,T18,win3,37,37,1,0.0125
+Alpha-Beta d=2,,0,T19,win3,40,40,1,0.012
+Alpha-Beta d=2,,0,T20,win3,58,58,1,0.0076
+UCT,50,0,T01,win1,54,29,0,0.0034
+UCT,50,0,T02,win1,73,32,0,0.0032
+UCT,50,0,T03,win1,51,48,0,0.0029
+UCT,50,0,T04,win1,57,8,0,0.0036
+UCT,50,0,T05,win1,61,10,0,0.0037
+UCT,50,0,T06,win1,58,8,0,0.0037
+UCT,50,0,T07,win1,25,59,0,0.0026
+UCT,50,0,T08,block1,15,51,0,0.0036
+UCT,50,0,T09,block1,59,66,0,0.0032
+UCT,50,0,T10,block1,65,39,0,0.0035
+UCT,50,0,T11,block1,78,41,0,0.0042
+UCT,50,0,T12,block1,71,51,0,0.004
+UCT,50,0,T13,block1,58,55,0,0.0034
+UCT,50,0,T14,block1,24,22,0,0.0032
+UCT,50,0,T15,win3,13,51,0,0.0036
+UCT,50,0,T16,win3,78,37,0,0.0044
+UCT,50,0,T17,win3,24,42,0,0.0033
+UCT,50,0,T18,win3,5,37,0,0.0035
+UCT,50,0,T19,win3,69,40,0,0.0036
+UCT,50,0,T20,win3,15,58,0,0.0054
+UCT+P,50,0,T01,win1,54,29,0,0.0035
+UCT+P,50,0,T02,win1,73,32,0,0.0032
+UCT+P,50,0,T03,win1,51,48,0,0.0028
+UCT+P,50,0,T04,win1,57,8,0,0.0034
+UCT+P,50,0,T05,win1,61,10,0,0.0033
+UCT+P,50,0,T06,win1,58,8,0,0.0031
+UCT+P,50,0,T07,win1,25,59,0,0.0025
+UCT+P,50,0,T08,block1,15,51,0,0.0036
+UCT+P,50,0,T09,block1,59,66,0,0.0033
+UCT+P,50,0,T10,block1,65,39,0,0.0032
+UCT+P,50,0,T11,block1,78,41,0,0.003
+UCT+P,50,0,T12,block1,71,51,0,0.0032
+UCT+P,50,0,T13,block1,58,55,0,0.0033
+UCT+P,50,0,T14,block1,24,22,0,0.0038
+UCT+P,50,0,T15,win3,13,51,0,0.0052
+UCT+P,50,0,T16,win3,78,37,0,0.0042
+UCT+P,50,0,T17,win3,24,42,0,0.0033
+UCT+P,50,0,T18,win3,5,37,0,0.0032
+UCT+P,50,0,T19,win3,69,40,0,0.004
+UCT+P,50,0,T20,win3,15,58,0,0.004
+tactics+UCT,50,0,T01,win1,29,29,1,0.0006
+tactics+UCT,50,0,T02,win1,32,32,1,0.0003
+tactics+UCT,50,0,T03,win1,48,48,1,0.0003
+tactics+UCT,50,0,T04,win1,8,8,1,0.0003
+tactics+UCT,50,0,T05,win1,10,10,1,0.0003
+tactics+UCT,50,0,T06,win1,8,8,1,0.0003
+tactics+UCT,50,0,T07,win1,59,59,1,0.0003
+tactics+UCT,50,0,T08,block1,51,51,1,0.0106
+tactics+UCT,50,0,T09,block1,66,66,1,0.0098
+tactics+UCT,50,0,T10,block1,39,39,1,0.0085
+tactics+UCT,50,0,T11,block1,41,41,1,0.0092
+tactics+UCT,50,0,T12,block1,51,51,1,0.0081
+tactics+UCT,50,0,T13,block1,55,55,1,0.0081
+tactics+UCT,50,0,T14,block1,22,22,1,0.0083
+tactics+UCT,50,0,T15,win3,13,51,0,0.0079
+tactics+UCT,50,0,T16,win3,78,37,0,0.0086
+tactics+UCT,50,0,T17,win3,24,42,0,0.0082
+tactics+UCT,50,0,T18,win3,5,37,0,0.008
+tactics+UCT,50,0,T19,win3,69,40,0,0.0077
+tactics+UCT,50,0,T20,win3,15,58,0,0.0073
+tactics+UCT+P,50,0,T01,win1,29,29,1,0.0013
+tactics+UCT+P,50,0,T02,win1,32,32,1,0.0007
+tactics+UCT+P,50,0,T03,win1,48,48,1,0.0006
+tactics+UCT+P,50,0,T04,win1,8,8,1,0.0007
+tactics+UCT+P,50,0,T05,win1,10,10,1,0.0006
+tactics+UCT+P,50,0,T06,win1,8,8,1,0.0006
+tactics+UCT+P,50,0,T07,win1,59,59,1,0.0006
+tactics+UCT+P,50,0,T08,block1,51,51,1,0.0082
+tactics+UCT+P,50,0,T09,block1,66,66,1,0.0101
+tactics+UCT+P,50,0,T10,block1,39,39,1,0.008
+tactics+UCT+P,50,0,T11,block1,41,41,1,0.0086
+tactics+UCT+P,50,0,T12,block1,51,51,1,0.0081
+tactics+UCT+P,50,0,T13,block1,55,55,1,0.0087
+tactics+UCT+P,50,0,T14,block1,22,22,1,0.0082
+tactics+UCT+P,50,0,T15,win3,13,51,0,0.0066
+tactics+UCT+P,50,0,T16,win3,78,37,0,0.0081
+tactics+UCT+P,50,0,T17,win3,24,42,0,0.008
+tactics+UCT+P,50,0,T18,win3,5,37,0,0.0076
+tactics+UCT+P,50,0,T19,win3,69,40,0,0.008
+tactics+UCT+P,50,0,T20,win3,15,58,0,0.007

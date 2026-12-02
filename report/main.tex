@@ -75,7 +75,9 @@ iterations, as theory predicts. Finally, we propose UCT-VP, which adds a
 variance-based shrinkage factor and a heuristic prior to UCT. An ablation
 attributes its whole gain to the prior (score 0.66 against tuned UCT at
 300 iterations), while the variance factor never becomes active at the
-budgets we test.
+budgets we test. A cheap tactical check inside the tree solves all 20
+tactical test positions and, at 10{,}000 iterations, lets MCTS beat
+depth-3 alpha-beta (score 0.72).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -100,7 +102,7 @@ AlphaZero~\cite{silver2016,silver2018}.
 
 This paper compares both families on two $(m,n,k)$ games that are small
 enough for thorough experiments in Python: $(3,3,3)$, i.e.\ Tic-Tac-Toe,
-and $(9,9,5)$, five in a row on a $9\times9$ board. We ask seven research
+and $(9,9,5)$, five in a row on a $9\times9$ board. We ask eight research
 questions:
 \begin{itemize}
   \item[RQ1] How many nodes does alpha-beta save over minimax, and how much
@@ -117,13 +119,16 @@ questions:
   without the logarithm, or with polynomial exploration behave?
   \item[RQ7] Does our proposed UCT-VP improve on UCT, and which of its
   components is responsible?
+  \item[RQ8] Can a cheap tactical check inside the tree remove the tactical
+  blunders of MCTS, and does it make MCTS competitive with alpha-beta?
 \end{itemize}
 Our contributions are: (i)~an exhaustive verification over all 4{,}520
 non-terminal $3\times3$ states of when MCTS stops making mistakes;
 (ii)~a study of $c$, the iteration budget, the final-move rule and rollouts
 on $9\times9$; (iii)~an empirical test of the theoretical predictions for
-four exploration terms; and (iv)~UCT-VP, a variance- and prior-aware UCT,
-with a component-wise ablation.
+four exploration terms; (iv)~UCT-VP, a variance- and prior-aware UCT,
+with a component-wise ablation; and (v)~a tactical expansion check,
+evaluated on a set of labelled tactical positions and against alpha-beta.
 
 Section~\ref{sec:background} reviews the background and
 Section~\ref{sec:problem} defines the games. Section~\ref{sec:methods}
@@ -282,8 +287,11 @@ known draw under optimal play, which allows exact verification. $(9,9,5)$
 has a branching factor of up to 81 and cannot be solved by our search; we
 chose it as a compromise between a board large enough for five-in-a-row
 tactics and one small enough for a Python implementation to play thousands
-of MCTS games. For comparison, free-style Gomoku on $15\times15$
-is a first-player win~\cite{allis1994}.
+of MCTS games. The smallest board, $5\times5$, is too drawish to compare
+configurations: MCTS with 5{,}000 iterations drew all 20 games against
+MCTS with 500 (experiment E8). For
+comparison, free-style Gomoku on $15\times15$ is a first-player
+win~\cite{allis1994}.
 
 % =====================================================================
 \section{Methods}
@@ -411,6 +419,18 @@ prior term is bounded by $\lambda$; hence every move is still tried
 infinitely often. Switching the two components on and off gives four
 configurations for the ablation: UCT, UCT+V (variance only), UCT+P (prior
 only) and UCT-VP (both).
+
+\subsection{Tactical Expansion Check}
+\label{sec:m-tactical}
+When a node is created, its untried moves are restricted as follows: if
+the player to move has a move that wins immediately, only such moves are
+kept; otherwise, if the opponent threatens to win on its next move, only
+the blocking cells are kept; otherwise all legal moves are kept. The
+restriction is sound: a win is optimal, and when the opponent threatens,
+every non-blocking move loses at once (with two threats all blocks are
+kept, and the position is lost anyway). Only empty cells adjacent to a
+stone can complete a line, so only they are tested, once per node.
+Selection, rollouts and backpropagation are unchanged.
 
 % =====================================================================
 \section{Experimental Setup}
@@ -670,6 +690,29 @@ configuration against tuned UCT, 100 games per cell; bold intervals exclude
 \input{tables/t8_ablation.tex}
 \end{table}
 
+\subsection{Tactical Positions (RQ8)}
+\label{sec:r-tactics}
+We used 20 tactical $9\times9$ positions from MCTS self-play, each with
+one correct move confirmed by alpha-beta at depth~4: seven immediate wins
+(Win-1), seven forced blocks (Block-1) and six moves that create two
+winning cells (Win-3). Each MCTS configuration chose a move five times per
+position (seeds 0--4). Table~\ref{tab:tactics} shows that plain UCT finds
+every immediate win but blocks only 66\% of the threats at 2{,}000
+iterations; the prior raises Win-3 to 87\% but not blocking. With the
+check, UCT+P solves 100\% of the positions at 2{,}000 iterations and 98\%
+at 500. Against alpha-beta at depth~3 (bottom), UCT+P at 10{,}000
+iterations scores 0.23 [0.10, 0.44] alone but 0.72 [0.51, 0.87] with the
+check, an interval entirely above 0.5; at 2{,}000 iterations the checked
+agent still loses almost every game (0.05).
+
+\begin{table}[!htbp]\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Top: \% correct moves on 20 tactical $9\times9$ positions
+(MCTS: 5 seeds each). Bottom: MCTS vs.\ alpha-beta ($d=3$), 20 games per row.}
+\label{tab:tactics}
+\input{tables/t9_tactics.tex}
+\end{table}
+
 % =====================================================================
 \FloatBarrier
 \section{Discussion}
@@ -720,13 +763,23 @@ maximal variance after $32\ln\Np$ visits, which few children reach in our
 searches. It could matter with much larger budgets or with a threshold
 scaled to the budget, which we leave for future work.
 
+\textbf{Tactics versus strategy (RQ8).} A non-blocking move loses only
+after the opponent's reply, deep in a tree with some 70 children per node,
+so plain MCTS blocks too rarely; a heuristic rollout does not help, because
+when both sides block in every simulation all root moves look equally safe.
+A sound one-ply pruning rule removes these blunders cheaply, but it
+complements a sufficient budget rather than replacing it (10{,}000
+iterations, about 2.5~s per move). With 20 positions and 20 games per row,
+these results are indicative.
+
 \textbf{Threats to validity.} Our Python implementation limits budgets to
 a few thousand iterations per move, so conclusions about larger budgets
 are extrapolations. With 50--100 games per configuration, 95\% intervals
 are about $\pm0.1$ wide and smaller effects remain undetected. Each
 experiment ran on one of two machines; results with a fixed number of
 iterations are reproducible from their seeds, but results at equal time
-depend on the machine and its load. Finally, the evaluation function, the
+depend on the machine and its load. The tuned $c=0.25$ of UCT-VP lies at
+the lower edge of its tuning grid; a smaller value may be better. Finally, the evaluation function, the
 rollout heuristic and the prior all rely on the same window counts, so
 their quality is tied to that single design.
 
@@ -742,7 +795,9 @@ errors as the budget grew. On $9\times9$, a smaller constant ($c=0.5$)
 outperformed $c=1.4$ at medium budgets, the final-move rule mattered little,
 and a heuristic rollout policy won at equal iterations but lost at equal
 time. Our UCT-VP gained up to 0.66 against tuned UCT at small budgets, all
-of it due to the heuristic prior. Future work includes a faster
+of it due to the heuristic prior, and a tactical check in the tree raised
+the solved tactical positions from 77\% to 100\% and let MCTS beat
+depth-3 alpha-beta at 10{,}000 iterations (score 0.72). Future work includes a faster
 implementation that allows larger budgets, a variance factor with a
 budget-dependent threshold, MCTS-Solver for proven wins and
 losses~\cite{winands2008}, simple-regret exploration at the
