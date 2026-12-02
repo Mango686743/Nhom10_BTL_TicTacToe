@@ -30,7 +30,7 @@ class AlphaBetaAgent(Agent):
     def __init__(self, depth = None, evaluate=None, ordering="natural", seed=0, radius=None, time_limit=None):
         self.depth = depth
         self.evaluate = evaluate
-        self.ordering = ordering #thứ tự duyệt: natural: theo chỉ số 0,1,2,../ heuristic: theo ô nằm trên nhiều đường nhất
+        self.ordering = ordering 
         self.rng = random.Random(seed)
         self.nodes = 0
         self.name = f"AlphaBeta({ordering})" if depth is None else f"AlphaBeta(d={depth},{ordering})"
@@ -40,6 +40,11 @@ class AlphaBetaAgent(Agent):
         self.time_limit = time_limit
         self.deadline = None
 
+    '''
+    - natural: theo chỉ số 0,1,2,.. -> dùng đối chứng
+    - heuristic: Ô nằm trên nhiều đường thắng nhất đi trước -> 3x3
+    - eval: Nước làm hàm lượng giá tăng nhiều nhất đi trước -> 9x9
+    '''
     def ordered_moves(self, state):
         if self.radius is None:
             moves = state.legal_moves()
@@ -92,6 +97,9 @@ class AlphaBetaAgent(Agent):
                     break
         return value
 
+    '''
+    search_root giữ vai trò như select_move của Minimax: thử từng nước, chấm điểm, 
+    nhớ nước tốt nhất, nhân * player để đổi góc nhìn, và chọn ngẫu nhiên khi hoà điểm.'''
     def search_root(self, state, depth, first_move=None):
         player = state.to_move
         next_depth = None if depth is None else depth - 1

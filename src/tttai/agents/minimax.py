@@ -12,32 +12,42 @@ WIN = 1_000_000
 
 class MinimaxAgent(Agent):
     def __init__(self, depth=None, evaluate=None, radius=None, seed=0):
-        self.depth = depth
-        self.evaluate = evaluate
-        self.radius = radius
-        self.rng = random.Random(seed)
-        self.nodes = 0
+        self.depth = depth                  # Độ sâu tối đa
+        self.evaluate = evaluate            # Hàm lượng giá dùng khi dừng giữ chừng
+        self.radius = radius                # Chỉ xét các ô gần quân đã có
+        self.rng = random.Random(seed)      
+        self.nodes = 0                      # Bộ đếm nút
         self.name = "Minimax" if depth is None else f"Minimax(d={depth})"
         self._stats = {}
 
+    ''' Nếu không giới hạn bán kính thì lấy mọi nước hợp lệ; 
+    nếu có thì chỉ lấy ô gần quân
+    '''
     def moves(self, state):
         if self.radius is None:
             return state.legal_moves()
         return candidate_moves(state, self.radius)
 
+    ''' WIN - ply chỉ dùng khi có hàm lượng giá (9×9). 
+    Thắng được chấm 10^6 - ply thay vì +1, để thắng sớm được điểm cao hơn thắng muộn. 
+    Ví dụ thắng ở ply 1 được 999 999, thắng ở ply 3 được 999 997. 
+    Nhờ vậy thuật toán không "lề mề" đi vòng vo khi đã có nước thắng ngay.
+    '''
     def minimax(self, state, depth, ply=0):
         self.nodes += 1
 
+        # TH1: lá
         if state.is_terminal():
             if self.evaluate is None:
-                return state.winner()
-            return state.winner() * (WIN - ply)
+                return state.winner()               #   3x3: trả về +1/0/-1
+            return state.winner() * (WIN - ply)     
 
         if depth is not None and depth == 0:
             return self.evaluate(state)
 
         next_depth = None if depth is None else depth - 1
 
+        # TH2: Lượt Max 
         if state.to_move == X:
             best = -INF
             for mv in self.moves(state):
@@ -54,6 +64,10 @@ class MinimaxAgent(Agent):
                 best = min(best, value)
         return best
 
+
+    '''Thử từng nước, chấm điểm thế cờ sau nước đó bằng minimax, 
+    rồi chọn nước có điểm cao nhất.
+    '''
     def select_move(self, state):
         start = time.perf_counter()
         self.nodes = 0

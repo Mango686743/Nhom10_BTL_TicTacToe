@@ -10,14 +10,7 @@ Arena KHÔNG in gì ra màn hình (việc của ui/), KHÔNG biết bên trong a
 import csv
 import random
 from pathlib import Path
-
-try:
-    from tttai.game.mnk import MNKState
-except ImportError:
-    # TẠM THỜI: A chưa push mnk.py -> dùng stub ở gốc repo. XOÁ KHỐI except NÀY KHI A PUSH.
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from scratch_mnk_stub import MNKState
+from tttai.game.mnk import MNKState
 
 # Thứ tự cột CSV, đúng LT 3.5 – mỗi ván một dòng
 COLUMNS = ["exp_id", "game_id", "seed", "m", "n", "k",
@@ -100,8 +93,12 @@ def play_match(agent_a, agent_b, games, m, n, k, seed0, out_csv,
 
             opening = None
             if random_open:                     # seed dạng chuỗi -> dòng số riêng, không trùng seed của agent
-                opening = random_opening(m, n, random.Random(f"opening-{seed0 + g // 2}"))
+                opening = random_opening(m, n, random.Random(f"opening-{seed0 + g // 2}")) 
+                # Dùng g // 2, cặp ván `(g=0, g=1)` cùng có `g // 2 = 0`, cặp `(g=2, g=3)` cùng có `g // 2 = 1`... 
+                # => Hai ván liên tiếp dùng chính xác cùng một thế khai cuộc, chỉ đảo bên nào cầm X, bên nào cầm O. 
+                # => Triệt tiêu hoàn toàn phương sai do "may mắn gặp khai cuộc có lợi" (kỹ thuật *paired testing* / *common random numbers*).
 
+        
             x, o = (agent_a, agent_b) if a_is_x else (agent_b, agent_a)
             r = play_game(x, o, m, n, k, opening)
 

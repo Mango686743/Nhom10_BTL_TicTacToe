@@ -5,8 +5,15 @@ EMPTY = 0
 X = 1
 O = -1
 
-# 4 hướng cần kiểm tra trạng thái thắng của 1 ô
-# Mỗi tuple là một hướng (dr, dc), nghĩa là mỗi bước đi thêm dr hàng và dc cột:
+'''4 hướng cần kiểm tra trạng thái thắng của 1 ô
+- Mỗi tuple là một hướng (dr, dc), nghĩa là mỗi bước đi thêm dr hàng và dc cột:
+- (0,1): hàng không thay đổi, cột thêm 1: ngang
+- (1, 0): dọc
+- (1, 1): chéo xuống phải
+- (1, -1): chéo xuống trái
+
+'''
+
 DIRECTIONS = [(0,1), (1, 0), (1, 1), (1, -1)]
 
 # Lớp MNKo0
@@ -22,12 +29,14 @@ class MNKState:
         self._result = None
         self._history = []
 
+    # Chỉ số khi đưa ma trận thành 1 danh sách có 9 phần tử [0,1,2,3,...]
     def index(self, r, c):
         return r * self.n + c
 
     def row_col(self, i):
         return i // self.n, i % self.n
 
+    # Các nước hợp lê: các ô trống
     def legal_moves(self):
         if self._result is not None:
             return []
@@ -44,22 +53,22 @@ class MNKState:
     def _is_win_at(self, r, c, p):
         for dr, dc in DIRECTIONS:
             count = 1
-            for s in (1, -1):
+            for s in (1, -1):           # đi về phía trước (s=1), rồi phía sau (s=-1)
                 rr = r + s * dr
                 cc = c + s * dc
                 while self._in_board(rr, cc) and self.board[self.index(rr, cc)] == p:
-                    count += 1
+                    count += 1          # đếm thêm một quân liền kề
                     rr += s * dr
                     cc += s * dc
             if count >= self.k:
                 return True
         return False
 
-    # Đi một nước
+    # Trạng thái sau khi đi nước a
     def play(self, move):
         if self._result is not None:
             raise ValueError("Ván đã kết thúc, không thể đi tiếp")
-        if not (0 <= move <= self.m * self. n):
+        if not (0 <= move < self.m * self. n):
             raise ValueError(f"Nước đi {move} nằm ngoài bàn cờ")
         if self.board[move] != EMPTY:
             raise ValueError(f"Ô {move} đã có quân")
@@ -90,9 +99,11 @@ class MNKState:
         self._result = None
         self.last_move = self._history[-1] if self._history else None
 
+    # Điểm cuối ván theo góc nhìn X: +1/0/-1
     def winner(self):
         return self._result
 
+    # Ván đã kết thúc chưa?
     def is_terminal(self):
         return self._result is not None
 
