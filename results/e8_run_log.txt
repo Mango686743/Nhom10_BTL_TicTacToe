@@ -1,0 +1,78 @@
+========================================================================
+E8 – bộ thế cờ chiến thuật 9x9
+  20 thế cờ x 42 task, 18 tiến trình...
+  -> /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e8_tactics.csv (840 dòng)
+
+  cấu hình                 iter  thắng ngay  chặn ngay  thắng 3 nước       tổng
+  Alpha-Beta d=2                        7/7        7/7           5/6      19/20
+  Alpha-Beta d=3                        7/7        7/7           6/6      20/20
+  UCT                      2000       35/35      23/35         19/30     77/100
+  UCT                       500       35/35       7/35         11/30     53/100
+  UCT+P                    2000       35/35      23/35         26/30     84/100
+  UCT+P                     500       35/35      12/35         11/30     58/100
+  tactics+UCT              2000       35/35      35/35         21/30     91/100
+  tactics+UCT               500       35/35      35/35         16/30     86/100
+  tactics+UCT+P            2000       35/35      35/35         30/30    100/100
+  tactics+UCT+P             500       35/35      35/35         28/30     98/100
+========================================================================
+E8 – đấu Alpha-Beta
+Chạy 30 đoạn với 18 tiến trình song song...
+  [UCT+P it=10000 vs AB-d3 ván 004-005] W/D/L = 0/0/2  điểm A = 0.00  (25s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 016-017] W/D/L = 2/0/0  điểm A = 1.00  (28s)
+  [UCT+P it=10000 vs AB-d3 ván 006-007] W/D/L = 0/0/2  điểm A = 0.00  (33s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 000-001] W/D/L = 0/0/2  điểm A = 0.00  (5s)
+  [UCT+P it=10000 vs AB-d3 ván 002-003] W/D/L = 1/0/1  điểm A = 0.50  (38s)
+  [UCT+P it=10000 vs AB-d3 ván 010-011] W/D/L = 0/0/2  điểm A = 0.00  (41s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 002-003] W/D/L = 0/0/2  điểm A = 0.00  (5s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 004-005] W/D/L = 0/0/2  điểm A = 0.00  (7s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 006-007] W/D/L = 0/0/2  điểm A = 0.00  (6s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 010-011] W/D/L = 0/0/2  điểm A = 0.00  (5s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 012-013] W/D/L = 0/0/2  điểm A = 0.00  (5s)
+  [UCT+P it=10000 vs AB-d3 ván 000-001] W/D/L = 1/0/1  điểm A = 0.50  (53s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 008-009] W/D/L = 1/0/1  điểm A = 0.50  (10s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 014-015] W/D/L = 0/0/2  điểm A = 0.00  (5s)
+  [UCT+P it=10000 vs AB-d3 ván 012-013] W/D/L = 0/0/2  điểm A = 0.00  (55s)
+  [UCT+P it=10000 vs AB-d3 ván 008-009] W/D/L = 0/0/2  điểm A = 0.00  (56s)
+  [UCT+P it=10000 vs AB-d3 ván 016-017] W/D/L = 2/0/0  điểm A = 1.00  (32s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 016-017] W/D/L = 0/0/2  điểm A = 0.00  (5s)
+  [tactics+UCT+P it=2000 vs AB-d3 ván 018-019] W/D/L = 0/0/2  điểm A = 0.00  (7s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 010-011] W/D/L = 2/0/0  điểm A = 1.00  (62s)
+  [UCT+P it=10000 vs AB-d3 ván 018-019] W/D/L = 0/0/2  điểm A = 0.00  (35s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 000-001] W/D/L = 2/0/0  điểm A = 1.00  (64s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 012-013] W/D/L = 1/0/1  điểm A = 0.50  (68s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 006-007] W/D/L = 1/0/1  điểm A = 0.50  (73s)
+  [UCT+P it=10000 vs AB-d3 ván 014-015] W/D/L = 0/1/1  điểm A = 0.25  (81s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 018-019] W/D/L = 2/0/0  điểm A = 1.00  (83s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 004-005] W/D/L = 1/0/1  điểm A = 0.50  (91s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 002-003] W/D/L = 1/1/0  điểm A = 0.75  (114s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 014-015] W/D/L = 0/1/1  điểm A = 0.25  (117s)
+  [tactics+UCT+P it=10000 vs AB-d3 ván 008-009] W/D/L = 1/1/0  điểm A = 0.75  (128s)
+Xong sau 2.1 phút.
+Đã gộp 30 file -> /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e8.csv (60 ván)
+
+  TỔNG KẾT (A = MCTS, B = Alpha-Beta):
+
+  ô                                            W/D/L  điểm A    it/s A    it/s B
+  tactics+UCT+P it=2000 vs AB-d3           1/  0/ 19    0.05     3,377     9,439
+  tactics+UCT+P it=10000 vs AB-d3         13/  3/  4    0.72     3,583    12,302
+  UCT+P it=10000 vs AB-d3                  4/  1/ 15    0.23     4,042     9,629
+========================================================================
+E8 – bàn 5x5
+Chạy 10 đoạn với 18 tiến trình song song...
+  [5x5 MCTS 5000 vs 500 it ván 006-007] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 014-015] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 012-013] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 008-009] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 010-011] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 016-017] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 002-003] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 018-019] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 004-005] W/D/L = 0/2/0  điểm A = 0.50  (5s)
+  [5x5 MCTS 5000 vs 500 it ván 000-001] W/D/L = 0/2/0  điểm A = 0.50  (6s)
+Xong sau 0.1 phút.
+Đã gộp 10 file -> /home/hawkie/BTL_TTNT_TICTACTOE/results/raw/e8_5x5.csv (20 ván)
+
+  TỔNG KẾT 5x5 (A = MCTS mạnh, B = MCTS yếu):
+
+  ô                                            W/D/L  điểm A    it/s A    it/s B
+  5x5 MCTS 5000 vs 500 it                  0/ 20/  0    0.50    23,276    26,181

@@ -315,10 +315,64 @@ def table8():
         write_tex("t8_ablation", lines)
 
 
+# ======================================================================
+#  Bảng IX – E8: thế cờ chiến thuật + đấu Alpha-Beta
+# ======================================================================
+def table9():
+    print("\n=== Bảng IX (E8): tỷ lệ chọn đúng trên 20 thế cờ chiến thuật 9x9, và đấu Alpha-Beta độ sâu 3 ===")
+    lines = [r"\footnotesize"]
+    path = RAW / "e8_tactics.csv"
+    if path.exists():
+        acc = defaultdict(lambda: [0, 0])
+        for r in csv.DictReader(open(path)):
+            for cat in (r["category"], "all"):
+                acc[(r["config"], r["iters"], cat)][0] += int(r["correct"])
+                acc[(r["config"], r["iters"], cat)][1] += 1
+        pct = lambda k: f"{100 * acc[k][0] / acc[k][1]:.0f}" if acc[k][1] else "--"
+        order = ["Alpha-Beta d=2", "Alpha-Beta d=3", "UCT", "UCT+P", "tactics+UCT", "tactics+UCT+P"]
+        names = {"Alpha-Beta d=2": r"Alpha-beta, $d=2$", "Alpha-Beta d=3": r"Alpha-beta, $d=3$",
+                 "UCT": "UCT", "UCT+P": "UCT+P", "tactics+UCT": "UCT + tactical check",
+                 "tactics+UCT+P": "UCT+P + tactical check"}
+        lines += [r"\begin{tabular}{lrrrrr}", r"\toprule",
+                  r" & \multicolumn{4}{c}{2{,}000 iterations} & 500 it. \\", r"\cmidrule(lr){2-5}\cmidrule(lr){6-6}",
+                  r"Agent & Win-1 & Block-1 & Win-3 & All & All \\", r"\midrule"]
+        print(f"  {'tác tử':26s} {'thắng ngay':>10s} {'chặn ngay':>10s} {'thắng 3 nước':>12s} {'tổng 2000':>10s} {'tổng 500':>9s}")
+        for c in order:
+            hi = "" if c.startswith("Alpha") else "2000"
+            vals = [pct((c, hi, k)) for k in ("win1", "block1", "win3", "all")]
+            lo = "--" if c.startswith("Alpha") else pct((c, "500", "all"))
+            print(f"  {c:26s} {vals[0]:>9s}% {vals[1]:>9s}% {vals[2]:>11s}% {vals[3]:>9s}% {lo + ("%" if lo != "--" else ""):>9s}")
+            lines.append(f"{names[c]} & " + " & ".join(vals) + f" & {lo}" + r" \\")
+            if c == "Alpha-Beta d=3":
+                lines.append(r"\midrule")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+    else:
+        skip(path)
+    path2 = RAW / "e8.csv"
+    if path2.exists():
+        def key(r):
+            cfg = parse_config(r["config_a"])
+            return cfg["name"], int(cfg["iters"])
+        acc2 = read_games(path2, key)
+        lab = {"tactics+UCT+P": "UCT+P + tactical check", "UCT+P": "UCT+P"}
+        lines += [r"\par\smallskip", r"\begin{tabular}{lrrc}", r"\toprule",
+                  r"MCTS vs.\ alpha-beta ($d=3$) & Iter. & W/D/L & Score [95\% CI] \\", r"\midrule"]
+        for (n, it) in sorted(acc2, key=lambda x: (x[0] != "UCT+P", x[1])):
+            a = acc2[(n, it)]
+            print(f"  {n:16s} {it:>6d} it vs AB d=3: {wdl(a):>8s}  {fmt_score(a)}")
+            lines.append(f"{lab.get(n, n)} & {it:,} & {wdl(a)} & {fmt_score(a)}".replace(",", "{,}", 1) + r" \\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+    else:
+        skip(path2)
+    if len(lines) > 1:
+        write_tex("t9_tactics", lines)
+
+
 if __name__ == "__main__":
     table3()
     table4()
     table5()
     table6()
     table8()
+    table9()
     print("\nChép bảng vào báo cáo:  mkdir -p report/tables && cp results/tables/t*.tex report/tables/")
