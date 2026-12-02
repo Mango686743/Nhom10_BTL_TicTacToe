@@ -66,7 +66,7 @@ class MCTSAgent(Agent):
         """Chạy MCTS từ thế cờ `state`, trả về nước đi. Không sửa `state` (mọi vòng dùng bản sao)."""
         t0 = time.perf_counter()
         root = Node(move=None, parent=None,
-                    untried_moves=state.legal_moves(),
+                    untried_moves=self._moves_for(state),
                     player_just_moved=-state.to_move)   # -to_move = người VỪA đi để tạo ra thế cờ này
 
         it = 0                                          # số vòng đã chạy
@@ -82,6 +82,11 @@ class MCTSAgent(Agent):
             "root": [(ch.move, ch.N, ch.W) for ch in root.children],   # bảng W, N ở gốc cho E0
         }
         return move
+
+    def _moves_for(self, state: MNKState) -> list:
+        """Các nước được đưa vào cây tại một nút (danh sách untried_moves ban đầu).
+        Mặc định: mọi nước hợp lệ. Lớp con (TacticalMCTSAgent, tactical.py) ghi đè để cắt tỉa."""
+        return state.legal_moves()
 
     def _should_stop(self, it: int, t0: float) -> bool:
         """True khi đã đủ số vòng HOẶC hết thời gian (giới hạn nào là None thì bỏ qua)."""
@@ -109,7 +114,7 @@ class MCTSAgent(Agent):
             mover = state.to_move                       # ghi TRƯỚC khi play (play đổi lượt ngay)
             state.play(move)
             child = Node(move=move, parent=node,
-                         untried_moves=state.legal_moves(),   # nước hợp lệ SAU khi đánh
+                         untried_moves=self._moves_for(state),   # nước được xét SAU khi đánh
                          player_just_moved=mover)
             node.children.append(child)
             node = child
