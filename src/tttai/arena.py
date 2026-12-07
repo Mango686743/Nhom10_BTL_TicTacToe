@@ -10,7 +10,9 @@ Arena KHÔNG in gì ra màn hình (việc của ui/), KHÔNG biết bên trong a
 import csv
 import random
 from pathlib import Path
+
 from tttai.game.mnk import MNKState
+
 
 # Thứ tự cột CSV, đúng LT 3.5 – mỗi ván một dòng
 COLUMNS = ["exp_id", "game_id", "seed", "m", "n", "k",

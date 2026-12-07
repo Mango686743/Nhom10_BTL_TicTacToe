@@ -10,8 +10,7 @@ Test (khi A xong mnk.py): nước trả về luôn nằm trong legal_moves(); c�
 
 from __future__ import annotations
 from typing import TYPE_CHECKING
-if TYPE_CHECKING:  # tạm thời: mnk.py chưa có MNKState (type hint MNKState)
-    from tttai.game.mnk import MNKState
+from tttai.game.mnk import MNKState
 
 from tttai.agents.base import Agent
 import random
