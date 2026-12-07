@@ -11,13 +11,8 @@ import csv
 import random
 from pathlib import Path
 
-try:
-    from tttai.game.mnk import MNKState
-except ImportError:
-    # TẠM THỜI: A chưa push mnk.py -> dùng stub ở gốc repo. XOÁ KHỐI except NÀY KHI A PUSH.
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from scratch_mnk_stub import MNKState
+from tttai.game.mnk import MNKState
+
 
 # Thứ tự cột CSV, đúng LT 3.5 – mỗi ván một dòng
 COLUMNS = ["exp_id", "game_id", "seed", "m", "n", "k",
