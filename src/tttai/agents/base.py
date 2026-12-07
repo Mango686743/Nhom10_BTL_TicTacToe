@@ -26,5 +26,3 @@ class Agent(ABC):
         Nhờ vậy mỗi ván chỉ phụ thuộc seed của chính nó -> xem lại riêng một ván được.
         Mọi agent đều dùng self.rng (quy ước 7) nên hàm này dùng chung cho tất cả."""
         self.rng = random.Random(seed)
-
-#Đây là class abstract (hợp đồng) nên ko cần code logic bên trong hàm:)) ĐM lâu ko học xong quên cm mất, cứ cố code thử
