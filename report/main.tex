@@ -359,7 +359,9 @@ Uniformly random rollouts are cheap but unrealistic: a random player
 neither completes nor blocks a line of four. The heuristic policy chooses
 each rollout move by three rules: (1)~play an immediate win if one exists;
 (2)~otherwise block an immediate win of the opponent; (3)~otherwise play a
-random empty cell adjacent to an existing stone. With probability
+random empty cell adjacent to an existing stone. Rules (1) and (2) are the
+\emph{decisive} and \emph{anti-decisive} moves of~\cite{teytaud2010}; such
+knowledge-based simulation policies are surveyed in~\cite{browne2012}. With probability
 $\varepsilon=0.1$ the rules are skipped and a uniformly random cell is
 played, so rollouts from the same node do not become deterministic. Since
 a winning or blocking cell always touches a stone of the same line, rules
@@ -430,7 +432,9 @@ restriction is sound: a win is optimal, and when the opponent threatens,
 every non-blocking move loses at once (with two threats all blocks are
 kept, and the position is lost anyway). Only empty cells adjacent to a
 stone can complete a line, so only they are tested, once per node.
-Selection, rollouts and backpropagation are unchanged.
+Selection, rollouts and backpropagation are unchanged. The check applies
+the decisive and anti-decisive moves of~\cite{teytaud2010} inside the tree
+instead of in the simulations.
 
 % =====================================================================
 \section{Experimental Setup}
@@ -438,8 +442,8 @@ Selection, rollouts and backpropagation are unchanged.
 \textbf{Platform.} All code is written in Python~3.11 without third-party
 search libraries\footnote{Source code and raw data: \url{https://github.com/Mango686743/Nhom10_BTL_TicTacToe}.}.
 Experiments E1, E2 and E6 were run on machine~A
-(AMD Ryzen AI 7 H 350 w/ Radeon 860M (2.00 GHz), 16 logical cores) and E0, E3--E5 and E7 on
-machine~B (I7-13650HX); each experiment ran on one machine only,
+(AMD Ryzen AI 7 H 350 w/ Radeon 860M (2.00 GHz), 16 logical cores) and E0, E3--E5, E7, E8
+and the tactical experiments of RQ8 on machine~B (Intel Core i7-13650HX); each experiment ran on one machine only,
 and its raw CSV files are stored separately. Independent runs were executed
 as parallel single-threaded processes. On machine~A, MCTS with random
 rollouts performs about 85{,}000 iterations/s on $3\times3$ and 11{,}000
